@@ -332,7 +332,7 @@ For HTTP Message Signatures, where every request requires a signature, this crea
 4. HTTP requests are signed with the fast ephemeral key
 5. The JWT proves the ephemeral key was authorized by the enclave key
 
-The enclave key's JWK Thumbprint URI (`urn:jkt:<hash-algorithm>:<thumbprint>`) serves as a stable, pseudonymous device identity. Verifiers build trust in this identity over time (TOFU — Trust On First Use [@?RFC7435]).
+The enclave key's JWK Thumbprint URI (`urn:openid:sk:jkt:<hash-algorithm>:<thumbprint>`) serves as a stable, pseudonymous device identity. Verifiers build trust in this identity over time (TOFU — Trust On First Use [@?RFC7435]).
 
 **Parameters:**
 
@@ -352,7 +352,7 @@ Header:
 
 Payload:
 
-- `iss` (REQUIRED) - JWK Thumbprint URI of the signing key, in the format `urn:jkt:<hash-algorithm>:<thumbprint>` where the thumbprint is computed per [@!RFC7638]. The hash algorithm in the URN MUST match the algorithm indicated by the JWT `typ`. The verifier knows the hash algorithm from the `typ` it accepted, computes the thumbprint of the header `jwk`, prepends the known `urn:jkt:<hash-algorithm>:` prefix, and compares to `iss` by string equality.
+- `iss` (REQUIRED) - JWK Thumbprint URI of the signing key, in the format `urn:openid:sk:jkt:<hash-algorithm>:<thumbprint>` where the thumbprint is computed per [@!RFC7638]. The hash algorithm in the URN MUST match the algorithm indicated by the JWT `typ`. The verifier knows the hash algorithm from the `typ` it accepted, computes the thumbprint of the header `jwk`, prepends the known `urn:openid:sk:jkt:<hash-algorithm>:` prefix, and compares to `iss` by string equality.
 
 - `iat` (REQUIRED) - Issued-at timestamp
 
@@ -372,8 +372,8 @@ The `typ` value encodes both the purpose and the thumbprint hash algorithm:
 
 | `typ` | Hash Algorithm | `iss` prefix |
 |---|---|---|
-| `jkt-s256+jwt` | SHA-256 | `urn:jkt:sha-256:` |
-| `jkt-s512+jwt` | SHA-512 | `urn:jkt:sha-512:` |
+| `jkt-s256+jwt` | SHA-256 | `urn:openid:sk:jkt:sha-256:` |
+| `jkt-s512+jwt` | SHA-512 | `urn:openid:sk:jkt:sha-512:` |
 
 The `jkt-` prefix indicates a self-issued delegation JWT: the signing key is embedded in the JWT header as a JWK, the issuer is identified by the key's thumbprint, and the JWT delegates signing authority to the key in the `cnf` claim. The suffix (`s256`, `s512`) identifies the hash algorithm used for the thumbprint. The `typ` and `iss` prefix MUST be consistent.
 
@@ -405,7 +405,7 @@ JWT payload:
 
 ```json
 {
-  "iss": "urn:jkt:sha-256:NzbLsXh8uDCcd-6MNwXF4W_7noWXFZAfHkxZsRGC9Xs",
+  "iss": "urn:openid:sk:jkt:sha-256:NzbLsXh8uDCcd-6MNwXF4W_7noWXFZAfHkxZsRGC9Xs",
   "iat": 1732210000,
   "exp": 1732296400,
   "cnf": {
@@ -419,7 +419,7 @@ JWT payload:
 }
 ```
 
-In this example, the enclave holds a P-256 key (signed via hardware) and delegates to an Ed25519 ephemeral key (signed in software). The identity is `urn:jkt:sha-256:NzbLsXh8uDCcd-6MNwXF4W_7noWXFZAfHkxZsRGC9Xs`.
+In this example, the enclave holds a P-256 key (signed via hardware) and delegates to an Ed25519 ephemeral key (signed in software). The identity is `urn:openid:sk:jkt:sha-256:NzbLsXh8uDCcd-6MNwXF4W_7noWXFZAfHkxZsRGC9Xs`.
 
 The stable (enclave) key algorithm in the JWT `alg` header is determined by what the enclave hardware supports. This document's example uses `ES256` with a P-256 stable key delegating to an Ed25519 request key; deployments whose enclaves support Ed25519 (or other) stable-key algorithms should document this explicitly. The `cnf.jwk` request key is generated in software, and the device chooses its algorithm from those the verifier accepts ((#algorithm-determination), (#accept-signature-alg)).
 
@@ -429,7 +429,7 @@ The stable (enclave) key algorithm in the JWT `alg` header is determined by what
 
 2. Check the `typ` header (e.g., `jkt-s256+jwt`). Reject if the type is not supported.
 
-3. Determine the hash algorithm and `iss` prefix from the `typ` (e.g., `jkt-s256+jwt` → SHA-256, `urn:jkt:sha-256:`)
+3. Determine the hash algorithm and `iss` prefix from the `typ` (e.g., `jkt-s256+jwt` → SHA-256, `urn:openid:sk:jkt:sha-256:`)
 
 4. Extract the `jwk` from the JWT header
 
@@ -1369,11 +1369,11 @@ This document registers the following header fields in the "Hypertext Transfer P
 
 This document establishes two registries maintained by the OpenID Foundation: the Signature-Key Scheme registry and the Signature Error Code registry.
 
-> **Editor's Note:** The location of these registries and the address to which registration requests are sent are to be determined with the OpenID Foundation.
+> **Editor's Note:** The OpenID Foundation will need to create these registries. Their location and the address to which registration requests are sent are to be determined.
 
 Each value in the Signature Error Code registry is identified by the URN `urn:openid:sk:sig-error:<error-code>`, used as the Problem Details `type` ([@!RFC9457]) in a response body that accompanies a `Signature-Error` header.
 
-> **Editor's Note:** `openid` is not a registered URN namespace identifier in the IANA Formal URN Namespaces registry. Registering it, or another way of assigning `urn:openid:` names, is to be determined with the OpenID Foundation.
+> **Editor's Note:** This document uses `urn:openid:sk:sig-error:` and `urn:openid:sk:jkt:` names. OpenID Foundation control of the `urn:openid` namespace is under discussion.
 
 ## Signature-Key Scheme Registry {#scheme-registry}
 
@@ -1620,7 +1620,7 @@ The technology described in this specification was made available from contribut
 - -00
   - Contributed to the OpenID Foundation AAuth Working Group as OpenID Signature Keys 1.0, from draft-hardt-httpbis-signature-key-09. Changes from that draft are listed below.
   - Moved the Signature-Key Scheme and Signature Error Code registries from IANA to the OpenID Foundation ((#oidf-registries)).
-  - Replaced the `urn:ietf:params:sig-error:` URN with `urn:openid:sk:sig-error:`.
+  - Replaced the `urn:ietf:params:sig-error:` URN with `urn:openid:sk:sig-error:`, and the `urn:jkt:` prefix of jkt-jwt identifiers with `urn:openid:sk:jkt:`.
   - Corrected the HTTP Field Name registrations to the template of [@!RFC9110], Section 16.3.1.
   - Wrote out the BCP 14 key words paragraph, which -09 rendered as literal `{::boilerplate bcp14-tagged}` markup.
   - Corrected the `unknown_key` registry description, which named only jwks_uri.
