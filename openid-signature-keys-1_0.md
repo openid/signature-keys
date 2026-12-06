@@ -1,6 +1,6 @@
 %%%
-title = "OpenID Signature Key 1.0 – draft 00"
-abbrev = "openid-signature-key"
+title = "OpenID Signature Keys 1.0 – draft 00"
+abbrev = "openid-signature-keys"
 ipr = "none"
 workgroup = "OpenID AAuth"
 keyword = ["http", "signature", "key", "jwk", "jwt"]
@@ -8,14 +8,15 @@ keyword = ["http", "signature", "key", "jwk", "jwt"]
 [seriesInfo]
 status = "standard"
 name = "Internet-Draft"
-value = "openid-signature-key-1_0"
+value = "openid-signature-keys-1_0"
 
-date = 2026-11-20T00:00:00Z
+date = 2026-12-06T00:00:00Z
 
 [[author]]
 initials = "D."
 surname = "Hardt"
 fullname = "Dick Hardt"
+role = "editor"
 organization = "Hellō"
   [author.address]
   email = "dick.hardt@gmail.com"
@@ -49,6 +50,15 @@ organization = "Cloudflare"
   </front>
 </reference>
 
+<reference anchor="AAuth.Protocol" target="https://openid.net/specs/aauth-protocol-1_0.html">
+  <front>
+    <title>AAuth Protocol 1.0</title>
+    <author initials="D." surname="Hardt" fullname="Dick Hardt" role="editor">
+      <organization>Hellō</organization>
+    </author>
+  </front>
+</reference>
+
 <reference anchor="OpenID.Discovery" target="https://openid.net/specs/openid-connect-discovery-1_0.html">
   <front>
     <title>OpenID Connect Discovery 1.0</title>
@@ -78,7 +88,7 @@ This document defines five HTTP header fields for use with HTTP Message Signatur
 
 Discussion of this specification takes place in the OpenID Foundation AAuth Working Group, on the openid-specs-aauth mailing list (https://lists.openid.net/mailman/listinfo/openid-specs-aauth).
 
-Source for this draft and an issue tracker can be found at https://github.com/dickhardt/signature-key.
+Source for this draft and an issue tracker can be found at https://github.com/openid/signature-keys.
 
 {mainmatter}
 
@@ -131,7 +141,7 @@ Three properties follow from the gaps above and are held as invariants throughou
 
 The Signature-Key header works in conjunction with the Signature-Input and Signature headers defined in RFC 9421, using matching labels to correlate signature metadata with keying material.
 
-The mechanisms in this document were designed as general-purpose building blocks and are used by other specifications. In the AAuth protocol [@?I-D.hardt-oauth-aauth-protocol], all parties communicate using Signature-Key to distribute the keys that verify their signed requests. Email Verification [@?I-D.hardt-email-verification] uses the `hwk` scheme to convey the browser's public key so the issuer can bind it into the verification token it issues. Additional protocols can adopt these mechanisms without further coordination.
+The mechanisms in this document were designed as general-purpose building blocks and are used by other specifications. In the AAuth Protocol [@?AAuth.Protocol], all parties communicate using Signature-Key to distribute the keys that verify their signed requests. Email Verification [@?I-D.hardt-email-verification] uses the `hwk` scheme to convey the browser's public key so the issuer can bind it into the verification token it issues. Additional protocols can adopt these mechanisms without further coordination.
 
 # Signature-Key HTTP Header {#signature-key-http-header}
 
@@ -966,12 +976,12 @@ The `Signature-Error` header is the authoritative source for machine-readable er
 
 ## Response Body
 
-Servers SHOULD use Problem Details [@!RFC9457] (`application/problem+json`) for the response body when returning `Signature-Error`, and MAY use another representation where content negotiation or an existing error format requires it. The header, not the body, is the interoperable carrier. Where a Problem Details body is returned, it MUST include an `error` member whose value is the `error` value from the header, as a JSON string.
+Servers SHOULD use Problem Details [@!RFC9457] (`application/problem+json`) for the response body when returning `Signature-Error`, and MAY use another representation where content negotiation or an existing error format requires it. The header, not the body, is the interoperable carrier. Where a Problem Details body is returned, its `type` member MUST be a URN of the form `urn:openid:sk:sig-error:<error-code>`, where `<error-code>` matches the `error` value in the header; a `type` of any other form cannot be interpreted against the Signature Error Code registry ((#error-code-registry)).
 
 ```json
 {
-  "error": "unsupported_algorithm",
-  "title": "Bad Request",
+  "type": "urn:openid:sk:sig-error:unsupported_algorithm",
+  "title": "Unsupported signature algorithm",
   "status": 400,
   "detail": "The server does not support RS256"
 }
@@ -1361,6 +1371,10 @@ This document establishes two registries maintained by the OpenID Foundation: th
 
 > **Editor's Note:** The location of these registries and the address to which registration requests are sent are to be determined with the OpenID Foundation.
 
+Each value in the Signature Error Code registry is identified by the URN `urn:openid:sk:sig-error:<error-code>`, used as the Problem Details `type` ([@!RFC9457]) in a response body that accompanies a `Signature-Error` header.
+
+> **Editor's Note:** `openid` is not a registered URN namespace identifier in the IANA Formal URN Namespaces registry. Registering it, or another way of assigning `urn:openid:` names, is to be determined with the OpenID Foundation.
+
 ## Signature-Key Scheme Registry {#scheme-registry}
 
 The "Signature-Key Scheme" registry holds the key distribution schemes that may appear in the `Signature-Key` header. New registrations follow the Specification Required policy ([@!RFC8126], Section 4.6). See (#designated-expert-instructions) for instructions to the designated experts.
@@ -1418,7 +1432,7 @@ The "Signature Error Code" registry holds the error code strings used as the `er
 ### Registration Template
 
 Value:
-: The error code string used in the `Signature-Error` header and in the `error` member of a Problem Details body
+: The error code token used in the `Signature-Error` header and the `urn:openid:sk:sig-error:` URN
 
 Description:
 : A brief description of the error condition and when a verifier generates it
@@ -1604,9 +1618,9 @@ The technology described in this specification was made available from contribut
 [[ To be removed from the final specification ]]
 
 - -00
-  - Contributed to the OpenID Foundation AAuth Working Group as OpenID Signature Key 1.0, continuing draft-hardt-httpbis-signature-key-09.
+  - Contributed to the OpenID Foundation AAuth Working Group as OpenID Signature Keys 1.0, from draft-hardt-httpbis-signature-key-09. Changes from that draft are listed below.
   - Moved the Signature-Key Scheme and Signature Error Code registries from IANA to the OpenID Foundation ((#oidf-registries)).
-  - Removed the `urn:ietf:params:sig-error:` URN. A Problem Details body carries the error code in an `error` member.
+  - Replaced the `urn:ietf:params:sig-error:` URN with `urn:openid:sk:sig-error:`.
   - Corrected the HTTP Field Name registrations to the template of [@!RFC9110], Section 16.3.1.
   - Wrote out the BCP 14 key words paragraph, which -09 rendered as literal `{::boilerplate bcp14-tagged}` markup.
   - Corrected the `unknown_key` registry description, which named only jwks_uri.
@@ -1614,111 +1628,3 @@ The technology described in this specification was made available from contribut
   - Stated that the device chooses the jkt-jwt request key algorithm; only the stable key's algorithm depends on the enclave (issue 45).
   - Allowed `Signature-Key` on a signed response, identifying the responder ((#signed-responses)) (issue 43).
   - Qualified the egress-admission address checks with "where the platform exposes address resolution", and dropped admission of a `jwks_uri` on another host (issue 51).
-
-The revisions below were published at the IETF as draft-hardt-httpbis-signature-key.
-
-- draft-hardt-httpbis-signature-key-09
-  - Editorial, no normative change. Examples now carry the REQUIRED `alg` member and use `Ed25519` in place of `EdDSA`; the self-jwt example matches the AAuth Events event token; RFC 9651 replaces RFC 8941 as the Structured Fields reference; the JWT error codes (`invalid_jwt`, `expired_jwt`, `revoked_jwt`, `clock_skew`) and `unknown_key` state that they apply to self-jwt; `exp` validation in the jwt and self-jwt procedures is unconditional, since `exp` is REQUIRED; prose names schemes as "the `jwt` scheme" rather than `scheme=jwt`.
-  - Added the `revoked_jwt` error code, for a JWT that verifies and has not expired but that the verifier has been told its issuer withdrew. `invalid_jwt` and `expired_jwt` both describe the assertion itself, so a verifier acting on a revocation had to report one of them and a caller reading either had no reason not to retry with the same JWT. How the verifier learns of the withdrawal is left to the application protocol.
-  - Added the `clock_skew` error code (issue 38): a JWT `iat`, or a signature `created`, further ahead of the verifier's clock than its validity window. Distinct from `invalid_jwt`, `expired_jwt` and `invalid_signature` because a fresh assertion from the same issuer carries the same skew, while waiting out the difference — readable from the response `Date` header — makes the same assertion acceptable. A verifier that bounds `iat` SHOULD use the `created` window.
-
-- draft-hardt-httpbis-signature-key-08
-
-  Not backward compatible with -07. Breaking changes are listed first.
-
-  Breaking changes:
-
-  - Removed the `sigkey` Accept-Signature parameter and its registry entry. A parameter value is a bare Item and cannot be a list, so `sigkey` could name only one scheme. Use `Accept-Signature-Scheme` and `Accept-Signature-Alg`, which are Lists of Tokens and let a client select before it signs rather than after a rejection.
-  - Removed the `supported_algorithms` member of `Signature-Error`, added in -04. Use `Accept-Signature-Alg`, which works on a challenge and on an error alike.
-  - Made the hwk `alg` parameter REQUIRED and fully specified. It was forbidden in -06 and -07, so an hwk key serialized per -07 is rejected by a -08 verifier, and one serialized per -08 is rejected by a -07 verifier. There is nothing to negotiate over, so both ends of a deployment move together.
-  - Forbade the polymorphic `EdDSA` identifier, deprecated by [@!RFC9864]. Use `Ed25519` or `Ed448`.
-  - Required verifiers to take the algorithm from the JWK `alg` rather than derive it from `kty` and `crv`, and to reject a JWK whose `kty` or `crv` disagrees with its `alg`.
-  - Required RSA `alg` to name both padding and hash, for example `PS256` or `RS256`. A key type of `RSA` alone is no longer sufficient.
-  - Forbade symmetric algorithms: the `oct` key type and the JOSE MAC identifiers. Every scheme here distributes a public key, and a shared secret handed to the verifier proves nothing.
-  - Forbade the `none` algorithm and any algorithm whose JOSE Implementation Requirement is `Prohibited`, as [@!RFC9421], Section 3.3.7 requires of a JWS algorithm used for an HTTP Message Signature. Gave the rule its response-side half: a server MUST NOT list such an algorithm in `Accept-Signature-Alg`, which would otherwise advertise that it accepts unsigned requests as signed.
-  - Named the registry these identifiers come from, citing the IANA "JSON Web Signature and Encryption Algorithms" registry itself rather than [@!RFC7518], which established it but no longer holds all of it. This document uses the JOSE signing algorithms of [@!RFC9421], Section 3.3.7 and does not use the HTTP Signature Algorithms registry.
-  - Corrected `Accept-Signature-Alg` to carry identifiers from that same JOSE registry rather than from the HTTP Signature Algorithms registry. A server has to advertise algorithms in the namespace a conveyed key uses, or a client cannot compare what the server accepts against the keys it holds.
-  - Replaced the requirement that a Signature-Input `alg` parameter be "consistent with the key material" with the rule of [@!RFC9421], Section 3.3.7: signers MUST NOT send it and verifiers MUST ignore it. The consistency rule had no testable meaning, since Section 3.3.7 states that JWA values are not registered in the HTTP Signature Algorithms registry and so no mapping between the two namespaces exists. Cited Section 1.4, which names deriving the algorithm from the key material as one of the three approaches an application may take.
-  - Removed the Editor's Note that made the post-quantum paragraph contingent on ML-DSA being registered for HTTP Message Signatures. Under [@!RFC9421], Section 3.3.7 the JOSE path never consults that registry, so the pending registration does not gate ML-DSA here: [@!RFC9964] registers ML-DSA in the JOSE registry, which is the one that applies.
-  - Raised `signature-key` coverage from SHOULD to MUST on both sides: signers MUST include it as a covered component and verifiers MUST reject requests where it is not covered. The scheme-substitution and identity-substitution attacks in (#signature-key-integrity) succeed against any verifier that accepts an uncovered header, so no valid reason to ignore the requirement exists. This also removes an internal contradiction, since (#accept-signature-scheme) already described coverage as a requirement of this specification.
-  - Raised `exp` from a member of the "standard claims" SHOULD list to MUST in the jwt and self-jwt schemes. For jwt, `exp` is what bounds acceptance of the confirmation key the assertion carries.
-  - Raised the hwk `kid` prohibition from SHOULD NOT to MUST NOT. The key is inline, so a `kid` selects nothing and a disagreeing `kid` has no defined resolution.
-  - Raised rejection of a malformed JWT from SHOULD to MUST. A value that does not parse as a JWT cannot be verified, so the SHOULD had no exception case; the early-rejection rationale was the point being made and is retained as such.
-  - Raised cache limits from SHOULD to MUST. Cache entries are created by unauthenticated callers.
-  - Required the Problem Details `type` member, where a Problem Details body is returned, to be the `urn:ietf:params:sig-error:` URN form. Whether to return that body remains a SHOULD; the format of the member, once present, is not optional, since another form cannot be resolved against the registry.
-
-  Other changes:
-
-  - Required a verifier resolving a key from a JWKS to select the member matching `kid` without requiring any other member to be usable, and forbade failing because an unselected member names an unimplemented `kty` or `alg`. Without it no issuer could add a post-quantum key alongside a classical one, since doing so would break every verifier that does not implement the new type, including those that were only ever going to use the classical key. Noted that an unknown member within a single JWK is ignored per [@!RFC7517], Section 4, which is distinct from a member this document forbids.
-  - Stated that an `Accept-Signature-Alg` Token is the registered identifier verbatim, case included: `ES256`, not `es256`. Structured Field parsing preserves a Token's case, and the value is compared against the `alg` member of a JWK, a case-sensitive JSON string, so a case-folded token matches no key.
-  - Corrected the claim that `kty` and `crv` underdetermine the algorithm for EC keys. Within JOSE they do not: `ES256`, `ES384`, and `ES512` correspond one to one with `P-256`, `P-384`, and `P-521`, and no registered signing algorithm pairs a curve with another hash. Genuine underdetermination is limited to RSA, which has no `crv`, and to the `AKP` key type of [@!RFC9964].
-  - Stated that requiring `alg` of every conveyed key is therefore a choice rather than a necessity, and gave the reasons in a new Design Rationale section, (#why-alg-is-required): the set of underdetermined key types grows as algorithms are registered, `Accept-Signature-Alg` comparison has to be total, a verifier keeps one code path, and the signer bears no cost. Said plainly that this tightens [@!RFC9864], which RECOMMENDS rather than requires the member.
-  - Required a verifier to reject an `alg` it does not support with `unsupported_algorithm`, and stated that `Accept-Signature-Alg` names exactly that set, neither a subset nor a superset. Replaced the vague "validate the algorithm against policy" verifier obligations with the specific checks.
-  - Stated where `alg` comes from in each scheme, and that jwks_uri, jwks, and self-jwt have no in-band channel for it: the resolved JWKS entry is the only source, so adopting those schemes means publishing a key that carries `alg` rather than pointing at one that omits it. Only the key the `kid` selects is subject to the requirement, so an existing metadata document can be reused by adding a conforming key.
-  - Corrected the `Accept-Signature-Alg` examples, which still used HTTP Signature Algorithms registry identifiers (`ed25519`, `ecdsa-p256-sha256`, `rsa-v1_5-sha256`) after the header was defined to carry JOSE identifiers.
-  - Rewrote the justification in Algorithm Determination. [@!RFC9864] RECOMMENDS rather than requires the JWK `alg` member, and allows a deployment to rely on some other mechanism for ensuring a key is used as intended, so citing it as the basis for a MUST overstated it. The requirement now says what it is — a tightening — and gives the reason: keys conveyed in band come from a party the verifier has no prior relationship with, so no such other mechanism exists, and `kty` and `crv` underdetermine the algorithm for RSA, EC, and `AKP` keys alike. Noted that [@?I-D.richer-oauth-httpsig] reaches the same requirement independently for JWK-bound keys.
-  - Audited every BCP 14 SHOULD against RFC 2119 Section 6. Each retained SHOULD now names the circumstance under which it may be ignored: omitting `Signature-Error` or `required_input` where diagnostics to an unauthenticated caller are a disclosure risk, returning a non-Problem-Details body under content negotiation, the general-purpose verifier that has no authorized-origin list to check `id` against, and the deployment that keeps an inline scheme because it has confirmed its headers fit.
-  - Downgraded to lowercase the statements that were not interoperability requirements, per RFC 2119 Section 6 and the RFC 8174 convention that only uppercase is normative: single-signature deployment advice, the recommendation to document enclave stable-key algorithms, the "shortest practical lifetime" guidance, which was unmeasurable as written, and header buffer sizing.
-  - Grounded the `typ` header check of the jwt and self-jwt schemes in the JWT BCP: verifiers SHOULD require an expected `typ`, per the explicit-typing guidance of [@!RFC8725], Section 3.11. The check is a token-confusion defence, not the optimization the text previously called it.
-  - Corrected the layered cryptographic agility rationale: post-quantum verification is not the expensive part, since ML-DSA verification is comparable to Ed25519. What caching saves the verifier is the assertion's bytes on the wire and the repeated resolution, not verification time. The signer's per-request cost is time and the verifier's is size.
-  - Corrected the basis of the classical hot path: what bounds exposure is the lifetime of the confirmation key, not the expiry of the assertion carrying it. A signer that rebinds one long-lived key into successive assertions leaves that key acceptable indefinitely whatever each `exp` says, and gains nothing from short assertion lifetimes. jkt-jwt has the intended shape by construction.
-  - Removed the archived IETF 125 presentation from the repository.
-
-  - Added the `jwks` scheme: a direct JWKS fetch whose HTTPS `url` is both the signer identity and the key location, under the same egress-admission rules as `jwks_uri`.
-  - Stated that the jwks `url` is compared by byte equality as presented, with no canonicalization.
-  - Required the discovery metadata document to contain `issuer` and `jwks_uri`, and required verifiers to reject a document whose `issuer` does not match the identity it was fetched under — the check of [@!RFC8414], Section 3.3 — with the new `issuer_missing` and `issuer_mismatch` error codes. Applies to jwks_uri, jwt, and self-jwt discovery. Addresses issue #12.
-  - Added the `unsupported_scheme` error code and made unknown-scheme rejection mandatory and conformance-testable, scoped to the `Signature-Key` member the verifier selected. A member the verifier did not select is ignored, so a signer can offer a signature under a new scheme without breaking verifiers that lack it.
-  - Added an Algorithm Determination section as the single home for the fully-specified algorithm rules, referenced from every scheme that conveys or references a JWK.
-  - Required defined rejection of unimplemented JWK key types, including `AKP` [@!RFC9964], reported as `unsupported_algorithm`.
-  - Noted that the ML-DSA identifiers of [@!RFC9964] satisfy the rule without special treatment. Added a deployment consideration on post-quantum key and signature sizes.
-  - Added assertion caching as a strawman for discussion: the `cached` scheme, the `cache` signal on jwt and jkt-jwt, the `Signature-Key-Cache` response header, the `cache_miss` error, and the resolution and validation model. A JWT is cacheable only if it carries a `jti`; self-jwt is excluded, its key being already cacheable on `iss` and `kid` and its claims request-specific. Implementation is optional; the degradation behavior is not. Whether this is the right layer for caching is an open question.
-  - Distinguished the cache entry's expiry from the assertion's: a verifier still holding the entry resolves it and lets validation reject an expired assertion, while one that has evicted it returns `cache_miss` and the caller resends in full.
-  - Made `cached` in `Accept-Signature-Scheme` a capability announcement: a client cannot present it until a verifier has issued it a cache identifier.
-  - Bounded verifier-side cache state: a caller can mint an assertion, and so a cache entry, per request, so the cache limits apply to assertion caching and a verifier should bound entries per confirmation key.
-  - Specified client behaviour when a response carries both `WWW-Authenticate` and a signature challenge: alternatives where the auth-scheme authenticates, in which case the client signs rather than presenting the credential, and complements where it does not, such as a payment challenge, in which case the client satisfies both. Addresses issue #17.
-  - Stated what `keyid` ([@!RFC9421], Section 5.1) means alongside `Signature-Key`: a server SHOULD NOT send it, a `keyid` in `Signature-Input` MUST identify the same key as the `Signature-Key` member for that label, and the verifier takes the key from `Signature-Key`.
-  - Made the scheme preference order in `Accept-Signature-Scheme` non-binding on the client. The order is the server's preference, while the choice of scheme decides whether the signer is identified, which is the client's to make.
-  - Had a server that sends `Accept-Signature-Alg` not send the `alg` parameter of `Accept-Signature`, which names algorithms in the HTTP Signature Algorithms registry this document does not use; a client MAY ignore an `alg` received alongside `Accept-Signature-Alg`.
-  - Expanded the Introduction to state the gaps this document addresses and the invariants that follow.
-  - Added rationale for a scheme token rather than a header per scheme, for carrying the accepted sets in header fields rather than in parameters or error members, for layered cryptographic agility, for the verifier issuing the cache identifier rather than deriving it from the assertion as an entity tag would be, and for not reserving grease values.
-  - Gave the SHOULD for sending `Accept-Signature-Scheme` and `Accept-Signature-Alg` on an error response its exception case, per RFC 2119 Section 6: a server may withhold the header where enumerating what it accepts to an unauthenticated caller is a disclosure risk.
-  - Corrected the Accept-Signature parameter name from `algs` to `alg`, per [@!RFC9421], Section 5.1.
-  - Converted internal cross-references to mmark xref syntax so they render as section numbers.
-  - IANA review feedback: added Designated Expert Instructions for the HTTP Signature-Key Scheme and Signature Error Code registries per RFC 8126 Section 4.5.
-  - Changed the Signature Error Code registry policy from Specification Required to Expert Review.
-  - Added a registration template to the Signature Error Code registry.
-
-- draft-hardt-httpbis-signature-key-07
-  - Editorial. Noted in the Introduction that the mechanisms defined here are used by other specifications, citing the AAuth protocol [@?I-D.hardt-oauth-aauth-protocol] and Email Verification [@?I-D.hardt-email-verification]. No normative change.
-
-- draft-hardt-httpbis-signature-key-06
-  - Added the `self-jwt` scheme for self-issued JWTs where the signer and the JWT issuer are the same party. The JWT signing key, discovered via `{iss}/.well-known/{dwk}`, is reused as the HTTP signing key, and no `cnf` claim is present.
-
-- draft-hardt-httpbis-signature-key-05
-  - Incorporated implementer feedback from Joshua Gay (sidecat), and added him to the acknowledgments.
-  - Added a mandatory egress-admission checklist to the `jwks_uri` SSRF risk bullet: HTTPS, size and timeout limits, redirect policy, private and loopback address rejection, DNS rebinding defense, and cross-origin JWKS admission.
-  - Added a once-per-minute JWKS fetch floor, and a same-`kid` refresh rule allowing one refresh and retry before returning `unknown_key` or `invalid_jwt`, subject to that floor and to egress-admission policy.
-  - Noted that the stable (enclave) key algorithm in `jkt-jwt` is enclave-determined, and that deployments supporting Ed25519 or other stable-key algorithms SHOULD document this.
-
-- draft-hardt-httpbis-signature-key-04
-  - Renamed the specification from "HTTP Signature-Key Header" to "HTTP Signature Keys".
-  - Added the `sigkey` parameter to Accept-Signature ([@!RFC9421], Section 5) with three values: `jkt` (pseudonymous), `uri` (URI-identified), and `x509` (PKI certificate), and registered it in the HTTP Signature Metadata Parameters registry.
-  - Added the Signature-Error response header and established the Signature Error Code registry.
-  - Added an incremental adoption section describing zero-coordination deployment via 429, 401, and 402 responses.
-  - Added privacy considerations for key thumbprint tracking, agent identity disclosure, and the JWKS fetch side channel.
-
-- draft-hardt-httpbis-signature-key-03
-  - Added the `jkt-jwt` scheme for self-issued key delegation, with a TOFU reference to [@?RFC7435].
-  - Renamed the `well-known` parameter to `dwk` (dot well-known).
-  - Added `iss` and `dwk` claims to the jwt scheme (SHOULD) for issuer key discovery.
-  - Added an early validation step to jwt verification: format, `typ`, and `exp` checks before any network fetch.
-  - Added design rationale for `jwks_uri` rather than an inline JWKS, and moved the hwk string versus byte sequence note to the rationale appendix.
-  - Reordered the schemes and added acknowledgments.
-
-- draft-hardt-httpbis-signature-key-02
-  - Changed the `x5t` parameter to a byte sequence, per reviewer feedback.
-  - Added structured field types to all parameters.
-  - Added a design note on the string versus byte sequence choice for hwk.
-
-- draft-hardt-httpbis-signature-key-01
-  - Initial public draft, with four schemes: hwk, jwks_uri, x509, and jwt.
