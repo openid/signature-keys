@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta content="Common,Latin" name="scripts">
 <meta content="initial-scale=1.0" name="viewport">
-<title>HTTP Signature Keys</title>
+<title>OpenID Signature Keys 1.0 – draft 00</title>
 <meta content="Dick Hardt" name="author">
 <meta content="Thibault Meunier" name="author">
 <meta content="
@@ -16,7 +16,7 @@
 <meta content="key" name="keyword">
 <meta content="jwk" name="keyword">
 <meta content="jwt" name="keyword">
-<meta content="draft-hardt-httpbis-signature-key-latest" name="ietf.draft">
+<meta content="openid-signature-keys-1_0" name="ietf.draft">
 <!-- Generator version information:
   xml2rfc 3.35.0
     Python 3.10.22
@@ -1226,13 +1226,13 @@ li > p:last-of-type:only-child {
 <body class="xml2rfc">
 <table class="ears">
 <thead><tr>
-<td class="left">Internet-Draft</td>
-<td class="center">Signature-Keys</td>
+<td class="left"></td>
+<td class="center">openid-signature-keys</td>
 <td class="right">December 2026</td>
 </tr></thead>
 <tfoot><tr>
 <td class="left">Hardt &amp; Meunier</td>
-<td class="center">Expires 9 June 2027</td>
+<td class="center">Standards Track</td>
 <td class="right">[Page]</td>
 </tr></tfoot>
 </table>
@@ -1240,21 +1240,16 @@ li > p:last-of-type:only-child {
 <div id="internal-metadata" class="document-information">
 <dl id="identifiers">
 <dt class="label-workgroup">Workgroup:</dt>
-<dd class="workgroup">HTTP</dd>
-<dt class="label-internet-draft">Internet-Draft:</dt>
-<dd class="internet-draft">draft-hardt-httpbis-signature-key-latest</dd>
+<dd class="workgroup">OpenID AAuth</dd>
 <dt class="label-published">Published:</dt>
 <dd class="published">
 <time datetime="2026-12-06" class="published">6 December 2026</time>
     </dd>
-<dt class="label-intended-status">Intended Status:</dt>
-<dd class="intended-status">Standards Track</dd>
-<dt class="label-expires">Expires:</dt>
-<dd class="expires"><time datetime="2027-06-09">9 June 2027</time></dd>
 <dt class="label-authors">Authors:</dt>
 <dd class="authors">
 <div class="author">
-      <div class="author-name">D. Hardt</div>
+      <div class="author-name">D. Hardt, <span class="editor">Ed.</span>
+</div>
 <div class="org">Hellō</div>
 </div>
 <div class="author">
@@ -1264,7 +1259,7 @@ li > p:last-of-type:only-child {
 </dd>
 </dl>
 </div>
-<h1 id="title">HTTP Signature Keys</h1>
+<h1 id="title">OpenID Signature Keys 1.0 – draft 00</h1>
 <section id="section-abstract">
       <h2 id="abstract"><a href="#abstract" class="selfRef">Abstract</a></h2>
 <p id="section-abstract-1">This document defines five HTTP header fields for use with HTTP Message Signatures as defined in RFC 9421. The Signature-Key header distributes public keys used to verify signatures on requests and responses, with eight initial key distribution schemes: pseudonymous inline keys (hwk), self-issued key delegation via JWK Thumbprint JWTs (jkt-jwt), identified signers with JWKS URI discovery (jwks_uri), direct JWKS fetch (jwks), JWT-based delegation (jwt), self-issued JWTs (self-jwt), X.509 certificate chains (x509), and references to previously cached assertions (cached). The Accept-Signature-Scheme and Accept-Signature-Alg response headers state the schemes and algorithms a server accepts, so a client can select both before it signs. The Signature-Error response header provides structured error information when signature verification fails, and the Signature-Key-Cache response header issues a cache identifier by which a caller can reference a previously presented assertion instead of resending it. Together, these mechanisms enable flexible trust models ranging from privacy-preserving pseudonymous verification to horizontally-scalable delegated authentication and PKI-based identity chains.<a href="#section-abstract-1" class="pilcrow">¶</a></p>
@@ -1273,51 +1268,10 @@ li > p:last-of-type:only-child {
       <h2 id="name-discussion-venues">
 <a href="#name-discussion-venues" class="section-name selfRef">Discussion Venues</a>
       </h2>
-<p id="section-note.1-1"><em>Note: This section is to be removed before publishing as an RFC.</em><a href="#section-note.1-1" class="pilcrow">¶</a></p>
-<p id="section-note.1-2">Source for this draft and an issue tracker can be found at <a href="https://github.com/dickhardt/signature-key">https://github.com/dickhardt/signature-key</a>.<a href="#section-note.1-2" class="pilcrow">¶</a></p>
+<p id="section-note.1-1">[[ To be removed from the final specification ]]<a href="#section-note.1-1" class="pilcrow">¶</a></p>
+<p id="section-note.1-2">Discussion of this specification takes place in the OpenID Foundation AAuth Working Group, on the openid-specs-aauth mailing list (<a href="https://lists.openid.net/mailman/listinfo/openid-specs-aauth">https://lists.openid.net/mailman/listinfo/openid-specs-aauth</a>).<a href="#section-note.1-2" class="pilcrow">¶</a></p>
+<p id="section-note.1-3">Source for this draft and an issue tracker can be found at <a href="https://github.com/openid/signature-keys">https://github.com/openid/signature-keys</a>.<a href="#section-note.1-3" class="pilcrow">¶</a></p>
 </section>
-<div id="status-of-memo">
-<section id="section-boilerplate.1">
-        <h2 id="name-status-of-this-memo">
-<a href="#name-status-of-this-memo" class="section-name selfRef">Status of This Memo</a>
-        </h2>
-<p id="section-boilerplate.1-1">
-        This Internet-Draft is submitted in full conformance with the
-        provisions of BCP 78 and BCP 79.<a href="#section-boilerplate.1-1" class="pilcrow">¶</a></p>
-<p id="section-boilerplate.1-2">
-        Internet-Drafts are working documents of the Internet Engineering Task
-        Force (IETF). Note that other groups may also distribute working
-        documents as Internet-Drafts. The list of current Internet-Drafts is
-        at <span><a href="https://datatracker.ietf.org/drafts/current/">https://datatracker.ietf.org/drafts/current/</a></span>.<a href="#section-boilerplate.1-2" class="pilcrow">¶</a></p>
-<p id="section-boilerplate.1-3">
-        Internet-Drafts are draft documents valid for a maximum of six months
-        and may be updated, replaced, or obsoleted by other documents at any
-        time. It is inappropriate to use Internet-Drafts as reference
-        material or to cite them other than as "work in progress."<a href="#section-boilerplate.1-3" class="pilcrow">¶</a></p>
-<p id="section-boilerplate.1-4">
-        This Internet-Draft will expire on 9 June 2027.<a href="#section-boilerplate.1-4" class="pilcrow">¶</a></p>
-</section>
-</div>
-<div id="copyright">
-<section id="section-boilerplate.2">
-        <h2 id="name-copyright-notice">
-<a href="#name-copyright-notice" class="section-name selfRef">Copyright Notice</a>
-        </h2>
-<p id="section-boilerplate.2-1">
-            Copyright (c) 2026 IETF Trust and the persons identified as the
-            document authors. All rights reserved.<a href="#section-boilerplate.2-1" class="pilcrow">¶</a></p>
-<p id="section-boilerplate.2-2">
-            This document is subject to BCP 78 and the IETF Trust's Legal
-            Provisions Relating to IETF Documents
-            (<span><a href="https://trustee.ietf.org/license-info">https://trustee.ietf.org/license-info</a></span>) in effect on the date of
-            publication of this document. Please review these documents
-            carefully, as they describe your rights and restrictions with
-            respect to this document. Code Components extracted from this
-            document must include Revised BSD License text as described in
-            Section 4.e of the Trust Legal Provisions and are provided without
-            warranty as described in the Revised BSD License.<a href="#section-boilerplate.2-2" class="pilcrow">¶</a></p>
-</section>
-</div>
 <div id="toc">
 <section id="section-toc.1">
         <a href="#" onclick="scroll(0,0)" class="toplink">▲</a><h2 id="name-table-of-contents">
@@ -1524,96 +1478,98 @@ li > p:last-of-type:only-child {
 <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.9.2.1">
                 <p id="section-toc.1-1.9.2.1.1"><a href="#section-9.1" class="auto internal xref">9.1</a>.  <a href="#name-http-field-name-registratio" class="internal xref">HTTP Field Name Registration</a></p>
 </li>
-              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.9.2.2">
-                <p id="section-toc.1-1.9.2.2.1"><a href="#section-9.2" class="auto internal xref">9.2</a>.  <a href="#name-signature-key-scheme-regist" class="internal xref">Signature-Key Scheme Registry</a></p>
-<ul class="compact toc ulBare ulEmpty">
-<li class="compact toc ulBare ulEmpty" id="section-toc.1-1.9.2.2.2.1">
-                    <p id="section-toc.1-1.9.2.2.2.1.1"><a href="#section-9.2.1" class="auto internal xref">9.2.1</a>.  <a href="#name-registration-procedure" class="internal xref">Registration Procedure</a></p>
-</li>
-                  <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.9.2.2.2.2">
-                    <p id="section-toc.1-1.9.2.2.2.2.1"><a href="#section-9.2.2" class="auto internal xref">9.2.2</a>.  <a href="#name-initial-registry-contents" class="internal xref">Initial Registry Contents</a></p>
-</li>
-                  <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.9.2.2.2.3">
-                    <p id="section-toc.1-1.9.2.2.2.3.1"><a href="#section-9.2.3" class="auto internal xref">9.2.3</a>.  <a href="#name-registration-template" class="internal xref">Registration Template</a></p>
-</li>
-                </ul>
-</li>
-              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.9.2.3">
-                <p id="section-toc.1-1.9.2.3.1"><a href="#section-9.3" class="auto internal xref">9.3</a>.  <a href="#name-urn-sub-namespace-registrat" class="internal xref">URN Sub-namespace Registration</a></p>
-</li>
-              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.9.2.4">
-                <p id="section-toc.1-1.9.2.4.1"><a href="#section-9.4" class="auto internal xref">9.4</a>.  <a href="#name-signature-error-code-regist" class="internal xref">Signature Error Code Registry</a></p>
-<ul class="compact toc ulBare ulEmpty">
-<li class="compact toc ulBare ulEmpty" id="section-toc.1-1.9.2.4.2.1">
-                    <p id="section-toc.1-1.9.2.4.2.1.1"><a href="#section-9.4.1" class="auto internal xref">9.4.1</a>.  <a href="#name-initial-registry-contents-2" class="internal xref">Initial Registry Contents</a></p>
-</li>
-                  <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.9.2.4.2.2">
-                    <p id="section-toc.1-1.9.2.4.2.2.1"><a href="#section-9.4.2" class="auto internal xref">9.4.2</a>.  <a href="#name-registration-template-2" class="internal xref">Registration Template</a></p>
-</li>
-                </ul>
-</li>
-              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.9.2.5">
-                <p id="section-toc.1-1.9.2.5.1"><a href="#section-9.5" class="auto internal xref">9.5</a>.  <a href="#name-designated-expert-instructi" class="internal xref">Designated Expert Instructions</a></p>
-</li>
             </ul>
 </li>
           <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.10">
-            <p id="section-toc.1-1.10.1"><a href="#section-10" class="auto internal xref">10</a>. <a href="#name-document-history" class="internal xref">Document History</a></p>
+            <p id="section-toc.1-1.10.1"><a href="#section-10" class="auto internal xref">10</a>. <a href="#name-openid-foundation-registrie" class="internal xref">OpenID Foundation Registries</a></p>
+<ul class="compact toc ulBare ulEmpty">
+<li class="compact toc ulBare ulEmpty" id="section-toc.1-1.10.2.1">
+                <p id="section-toc.1-1.10.2.1.1"><a href="#section-10.1" class="auto internal xref">10.1</a>.  <a href="#name-signature-key-scheme-regist" class="internal xref">Signature-Key Scheme Registry</a></p>
+<ul class="compact toc ulBare ulEmpty">
+<li class="compact toc ulBare ulEmpty" id="section-toc.1-1.10.2.1.2.1">
+                    <p id="section-toc.1-1.10.2.1.2.1.1"><a href="#section-10.1.1" class="auto internal xref">10.1.1</a>.  <a href="#name-initial-registry-contents" class="internal xref">Initial Registry Contents</a></p>
+</li>
+                  <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.10.2.1.2.2">
+                    <p id="section-toc.1-1.10.2.1.2.2.1"><a href="#section-10.1.2" class="auto internal xref">10.1.2</a>.  <a href="#name-registration-template" class="internal xref">Registration Template</a></p>
+</li>
+                </ul>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.10.2.2">
+                <p id="section-toc.1-1.10.2.2.1"><a href="#section-10.2" class="auto internal xref">10.2</a>.  <a href="#name-signature-error-code-regist" class="internal xref">Signature Error Code Registry</a></p>
+<ul class="compact toc ulBare ulEmpty">
+<li class="compact toc ulBare ulEmpty" id="section-toc.1-1.10.2.2.2.1">
+                    <p id="section-toc.1-1.10.2.2.2.1.1"><a href="#section-10.2.1" class="auto internal xref">10.2.1</a>.  <a href="#name-initial-registry-contents-2" class="internal xref">Initial Registry Contents</a></p>
+</li>
+                  <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.10.2.2.2.2">
+                    <p id="section-toc.1-1.10.2.2.2.2.1"><a href="#section-10.2.2" class="auto internal xref">10.2.2</a>.  <a href="#name-registration-template-2" class="internal xref">Registration Template</a></p>
+</li>
+                </ul>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.10.2.3">
+                <p id="section-toc.1-1.10.2.3.1"><a href="#section-10.3" class="auto internal xref">10.3</a>.  <a href="#name-designated-expert-instructi" class="internal xref">Designated Expert Instructions</a></p>
+</li>
+            </ul>
 </li>
           <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.11">
-            <p id="section-toc.1-1.11.1"><a href="#section-11" class="auto internal xref">11</a>. <a href="#name-acknowledgments" class="internal xref">Acknowledgments</a></p>
+            <p id="section-toc.1-1.11.1"><a href="#section-11" class="auto internal xref">11</a>. <a href="#name-references" class="internal xref">References</a></p>
+<ul class="compact toc ulBare ulEmpty">
+<li class="compact toc ulBare ulEmpty" id="section-toc.1-1.11.2.1">
+                <p id="section-toc.1-1.11.2.1.1"><a href="#section-11.1" class="auto internal xref">11.1</a>.  <a href="#name-normative-references" class="internal xref">Normative References</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.11.2.2">
+                <p id="section-toc.1-1.11.2.2.1"><a href="#section-11.2" class="auto internal xref">11.2</a>.  <a href="#name-informative-references" class="internal xref">Informative References</a></p>
+</li>
+            </ul>
 </li>
           <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.12">
-            <p id="section-toc.1-1.12.1"><a href="#section-12" class="auto internal xref">12</a>. <a href="#name-references" class="internal xref">References</a></p>
+            <p id="section-toc.1-1.12.1"><a href="#appendix-A" class="auto internal xref">Appendix A</a>.  <a href="#name-design-rationale" class="internal xref">Design Rationale</a></p>
 <ul class="compact toc ulBare ulEmpty">
 <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.12.2.1">
-                <p id="section-toc.1-1.12.2.1.1"><a href="#section-12.1" class="auto internal xref">12.1</a>.  <a href="#name-normative-references" class="internal xref">Normative References</a></p>
+                <p id="section-toc.1-1.12.2.1.1"><a href="#appendix-A.1" class="auto internal xref">A.1</a>.  <a href="#name-why-jwks_uri-instead-of-inl" class="internal xref">Why jwks_uri Instead of Inline JWKS?</a></p>
 </li>
               <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.12.2.2">
-                <p id="section-toc.1-1.12.2.2.1"><a href="#section-12.2" class="auto internal xref">12.2</a>.  <a href="#name-informative-references" class="internal xref">Informative References</a></p>
+                <p id="section-toc.1-1.12.2.2.1"><a href="#appendix-A.2" class="auto internal xref">A.2</a>.  <a href="#name-why-both-jwks-and-jwks_uri" class="internal xref">Why Both jwks and jwks_uri?</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.12.2.3">
+                <p id="section-toc.1-1.12.2.3.1"><a href="#appendix-A.3" class="auto internal xref">A.3</a>.  <a href="#name-why-a-separate-header" class="internal xref">Why a Separate Header?</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.12.2.4">
+                <p id="section-toc.1-1.12.2.4.1"><a href="#appendix-A.4" class="auto internal xref">A.4</a>.  <a href="#name-why-schemes-instead-of-just" class="internal xref">Why Schemes Instead of Just a Key and Key ID?</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.12.2.5">
+                <p id="section-toc.1-1.12.2.5.1"><a href="#appendix-A.5" class="auto internal xref">A.5</a>.  <a href="#name-why-a-scheme-token-instead-" class="internal xref">Why a Scheme Token Instead of a Header per Scheme?</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.12.2.6">
+                <p id="section-toc.1-1.12.2.6.1"><a href="#appendix-A.6" class="auto internal xref">A.6</a>.  <a href="#name-why-accept-signature-scheme" class="internal xref">Why Accept-Signature-Scheme and Accept-Signature-Alg Are Separate Headers</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.12.2.7">
+                <p id="section-toc.1-1.12.2.7.1"><a href="#appendix-A.7" class="auto internal xref">A.7</a>.  <a href="#name-layered-cryptographic-agili" class="internal xref">Layered Cryptographic Agility</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.12.2.8">
+                <p id="section-toc.1-1.12.2.8.1"><a href="#appendix-A.8" class="auto internal xref">A.8</a>.  <a href="#name-why-the-verifier-issues-the" class="internal xref">Why the Verifier Issues the Cache Identifier</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.12.2.9">
+                <p id="section-toc.1-1.12.2.9.1"><a href="#appendix-A.9" class="auto internal xref">A.9</a>.  <a href="#name-precedents-for-assertion-ca" class="internal xref">Precedents for Assertion Caching</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.12.2.10">
+                <p id="section-toc.1-1.12.2.10.1"><a href="#appendix-A.10" class="auto internal xref">A.10</a>. <a href="#name-why-strings-instead-of-byte" class="internal xref">Why Strings Instead of Byte Sequences for hwk?</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.12.2.11">
+                <p id="section-toc.1-1.12.2.11.1"><a href="#appendix-A.11" class="auto internal xref">A.11</a>. <a href="#name-why-alg-is-required-on-ever" class="internal xref">Why alg Is Required on Every Conveyed Key</a></p>
 </li>
             </ul>
 </li>
           <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.13">
-            <p id="section-toc.1-1.13.1"><a href="#appendix-A" class="auto internal xref">Appendix A</a>.  <a href="#name-design-rationale" class="internal xref">Design Rationale</a></p>
-<ul class="compact toc ulBare ulEmpty">
-<li class="compact toc ulBare ulEmpty" id="section-toc.1-1.13.2.1">
-                <p id="section-toc.1-1.13.2.1.1"><a href="#appendix-A.1" class="auto internal xref">A.1</a>.  <a href="#name-why-jwks_uri-instead-of-inl" class="internal xref">Why jwks_uri Instead of Inline JWKS?</a></p>
-</li>
-              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.13.2.2">
-                <p id="section-toc.1-1.13.2.2.1"><a href="#appendix-A.2" class="auto internal xref">A.2</a>.  <a href="#name-why-both-jwks-and-jwks_uri" class="internal xref">Why Both jwks and jwks_uri?</a></p>
-</li>
-              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.13.2.3">
-                <p id="section-toc.1-1.13.2.3.1"><a href="#appendix-A.3" class="auto internal xref">A.3</a>.  <a href="#name-why-a-separate-header" class="internal xref">Why a Separate Header?</a></p>
-</li>
-              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.13.2.4">
-                <p id="section-toc.1-1.13.2.4.1"><a href="#appendix-A.4" class="auto internal xref">A.4</a>.  <a href="#name-why-schemes-instead-of-just" class="internal xref">Why Schemes Instead of Just a Key and Key ID?</a></p>
-</li>
-              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.13.2.5">
-                <p id="section-toc.1-1.13.2.5.1"><a href="#appendix-A.5" class="auto internal xref">A.5</a>.  <a href="#name-why-a-scheme-token-instead-" class="internal xref">Why a Scheme Token Instead of a Header per Scheme?</a></p>
-</li>
-              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.13.2.6">
-                <p id="section-toc.1-1.13.2.6.1"><a href="#appendix-A.6" class="auto internal xref">A.6</a>.  <a href="#name-why-accept-signature-scheme" class="internal xref">Why Accept-Signature-Scheme and Accept-Signature-Alg Are Separate Headers</a></p>
-</li>
-              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.13.2.7">
-                <p id="section-toc.1-1.13.2.7.1"><a href="#appendix-A.7" class="auto internal xref">A.7</a>.  <a href="#name-layered-cryptographic-agili" class="internal xref">Layered Cryptographic Agility</a></p>
-</li>
-              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.13.2.8">
-                <p id="section-toc.1-1.13.2.8.1"><a href="#appendix-A.8" class="auto internal xref">A.8</a>.  <a href="#name-why-the-verifier-issues-the" class="internal xref">Why the Verifier Issues the Cache Identifier</a></p>
-</li>
-              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.13.2.9">
-                <p id="section-toc.1-1.13.2.9.1"><a href="#appendix-A.9" class="auto internal xref">A.9</a>.  <a href="#name-precedents-for-assertion-ca" class="internal xref">Precedents for Assertion Caching</a></p>
-</li>
-              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.13.2.10">
-                <p id="section-toc.1-1.13.2.10.1"><a href="#appendix-A.10" class="auto internal xref">A.10</a>. <a href="#name-why-strings-instead-of-byte" class="internal xref">Why Strings Instead of Byte Sequences for hwk?</a></p>
-</li>
-              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.13.2.11">
-                <p id="section-toc.1-1.13.2.11.1"><a href="#appendix-A.11" class="auto internal xref">A.11</a>. <a href="#name-why-alg-is-required-on-ever" class="internal xref">Why alg Is Required on Every Conveyed Key</a></p>
-</li>
-            </ul>
+            <p id="section-toc.1-1.13.1"><a href="#appendix-B" class="auto internal xref">Appendix B</a>.  <a href="#name-acknowledgments" class="internal xref">Acknowledgments</a></p>
 </li>
           <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.14">
-            <p id="section-toc.1-1.14.1"><a href="#appendix-B" class="auto internal xref"></a><a href="#name-authors-addresses" class="internal xref">Authors' Addresses</a></p>
+            <p id="section-toc.1-1.14.1"><a href="#appendix-C" class="auto internal xref">Appendix C</a>.  <a href="#name-notices" class="internal xref">Notices</a></p>
+</li>
+          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.15">
+            <p id="section-toc.1-1.15.1"><a href="#appendix-D" class="auto internal xref">Appendix D</a>.  <a href="#name-document-history" class="internal xref">Document History</a></p>
+</li>
+          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.16">
+            <p id="section-toc.1-1.16.1"><a href="#appendix-E" class="auto internal xref"></a><a href="#name-authors-addresses" class="internal xref">Authors' Addresses</a></p>
 </li>
         </ul>
 </nav>
@@ -1670,7 +1626,7 @@ li > p:last-of-type:only-child {
           </ol>
 </li>
       </ul>
-<p id="section-2-9">Additional schemes may be defined through the IANA registry established by this document.<a href="#section-2-9" class="pilcrow">¶</a></p>
+<p id="section-2-9">Additional schemes may be defined through the Signature-Key Scheme registry (<a href="#scheme-registry" class="auto internal xref">Section 10.1</a>) established by this document.<a href="#section-2-9" class="pilcrow">¶</a></p>
 <ul class="normal">
 <li class="normal" id="section-2-10.1">
           <p id="section-2-10.1.1"><strong>Accept-Signature-Scheme</strong> and <strong>Accept-Signature-Alg</strong> (<a href="#accept-signature-scheme-and-accept-signature-alg-response-headers" class="auto internal xref">Section 4</a>) — response headers stating the Signature-Key schemes and the signature algorithms the server accepts. Both are Lists, so a server states its full accepted set and a client selects a scheme and an algorithm before signing.<a href="#section-2-10.1.1" class="pilcrow">¶</a></p>
@@ -1695,7 +1651,7 @@ li > p:last-of-type:only-child {
 </li>
       </ol>
 <p id="section-2-13">The Signature-Key header works in conjunction with the Signature-Input and Signature headers defined in RFC 9421, using matching labels to correlate signature metadata with keying material.<a href="#section-2-13" class="pilcrow">¶</a></p>
-<p id="section-2-14">The mechanisms in this document were designed as general-purpose building blocks and are used by other specifications. In the AAuth protocol <span>[<a href="#I-D.hardt-oauth-aauth-protocol" class="cite xref">I-D.hardt-oauth-aauth-protocol</a>]</span>, all parties communicate using Signature-Key to distribute the keys that verify their signed requests. Email Verification <span>[<a href="#I-D.hardt-email-verification" class="cite xref">I-D.hardt-email-verification</a>]</span> uses the <code>hwk</code> scheme to convey the browser's public key so the issuer can bind it into the verification token it issues. Additional protocols can adopt these mechanisms without further coordination.<a href="#section-2-14" class="pilcrow">¶</a></p>
+<p id="section-2-14">The mechanisms in this document were designed as general-purpose building blocks and are used by other specifications. In the AAuth Protocol <span>[<a href="#AAuth.Protocol" class="cite xref">AAuth.Protocol</a>]</span>, all parties communicate using Signature-Key to distribute the keys that verify their signed requests. Email Verification <span>[<a href="#I-D.hardt-email-verification" class="cite xref">I-D.hardt-email-verification</a>]</span> uses the <code>hwk</code> scheme to convey the browser's public key so the issuer can bind it into the verification token it issues. Additional protocols can adopt these mechanisms without further coordination.<a href="#section-2-14" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="signature-key-http-header">
@@ -1715,7 +1671,7 @@ li > p:last-of-type:only-child {
 - <code>&lt;parameters&gt;</code> are semicolon-separated key-value pairs whose values are structured field strings, byte sequences, or booleans, varying by scheme<a href="#section-3-4" class="pilcrow">¶</a></p>
 <p id="section-3-5">Multiple keys are comma-separated per the dictionary format. See <span>[<a href="#RFC9651" class="cite xref">RFC9651</a>]</span> for definitions of dictionary, token, string, and byte sequence.<a href="#section-3-5" class="pilcrow">¶</a></p>
 <p id="section-3-6"><strong>Unknown schemes:</strong><a href="#section-3-6" class="pilcrow">¶</a></p>
-<p id="section-3-7">A verifier that selects a member whose scheme token it does not implement, including any unregistered value, MUST reject the request with a <code>Signature-Error</code> of <code>error=unsupported_scheme</code> (<a href="#unsupported-scheme" class="auto internal xref">Section 5.4.2</a>) and MUST NOT fail in a scheme-specific or undefined manner. Verifiers SHOULD dispatch on the scheme token through a lookup over the HTTP Signature-Key Scheme registry (<a href="#scheme-registry" class="auto internal xref">Section 9.2</a>) rather than a fixed set of branches, so that unknown schemes take this defined path.<a href="#section-3-7" class="pilcrow">¶</a></p>
+<p id="section-3-7">A verifier that selects a member whose scheme token it does not implement, including any unregistered value, MUST reject the request with a <code>Signature-Error</code> of <code>error=unsupported_scheme</code> (<a href="#unsupported-scheme" class="auto internal xref">Section 5.4.2</a>) and MUST NOT fail in a scheme-specific or undefined manner. Verifiers SHOULD dispatch on the scheme token through a lookup over the Signature-Key Scheme registry (<a href="#scheme-registry" class="auto internal xref">Section 10.1</a>) rather than a fixed set of branches, so that unknown schemes take this defined path.<a href="#section-3-7" class="pilcrow">¶</a></p>
 <p id="section-3-8">This rule governs the member the verifier selected, and that member alone. A verifier MUST NOT reject a request because a member it did not select names a scheme the verifier does not implement; such members are ignored under <a href="#label-consistency" class="auto internal xref">Section 3.1</a>. Without this, a signer could not offer a signature under a new scheme without breaking every verifier that does not implement it, so no signer would offer one and the scheme registry would have no path into deployment.<a href="#section-3-8" class="pilcrow">¶</a></p>
 <p id="section-3-9"><strong>Example:</strong><a href="#section-3-9" class="pilcrow">¶</a></p>
 <div class="alignLeft art-text artwork" id="section-3-10">
@@ -1925,7 +1881,7 @@ Signature-Key: sig1=jwt;jwt="eyJ...", sig2=jwks_uri;id="https://example.com";dwk
           <li id="section-3.6-4.5">The JWT proves the ephemeral key was authorized by the enclave key<a href="#section-3.6-4.5" class="pilcrow">¶</a>
 </li>
         </ol>
-<p id="section-3.6-5">The enclave key's JWK Thumbprint URI (<code>urn:jkt:&lt;hash-algorithm&gt;:&lt;thumbprint&gt;</code>) serves as a stable, pseudonymous device identity. Verifiers build trust in this identity over time (TOFU — Trust On First Use <span>[<a href="#RFC7435" class="cite xref">RFC7435</a>]</span>).<a href="#section-3.6-5" class="pilcrow">¶</a></p>
+<p id="section-3.6-5">The enclave key's JWK Thumbprint URI (<code>urn:openid:sk:jkt:&lt;hash-algorithm&gt;:&lt;thumbprint&gt;</code>) serves as a stable, pseudonymous device identity. Verifiers build trust in this identity over time (TOFU — Trust On First Use <span>[<a href="#RFC7435" class="cite xref">RFC7435</a>]</span>).<a href="#section-3.6-5" class="pilcrow">¶</a></p>
 <p id="section-3.6-6"><strong>Parameters:</strong><a href="#section-3.6-6" class="pilcrow">¶</a></p>
 <ul class="normal">
 <li class="normal" id="section-3.6-7.1">
@@ -1951,7 +1907,7 @@ Signature-Key: sig1=jwt;jwt="eyJ...", sig2=jwks_uri;id="https://example.com";dwk
 <p id="section-3.6-11">Payload:<a href="#section-3.6-11" class="pilcrow">¶</a></p>
 <ul class="normal">
 <li class="normal" id="section-3.6-12.1">
-            <p id="section-3.6-12.1.1"><code>iss</code> (REQUIRED) - JWK Thumbprint URI of the signing key, in the format <code>urn:jkt:&lt;hash-algorithm&gt;:&lt;thumbprint&gt;</code> where the thumbprint is computed per <span>[<a href="#RFC7638" class="cite xref">RFC7638</a>]</span>. The hash algorithm in the URN MUST match the algorithm indicated by the JWT <code>typ</code>. The verifier knows the hash algorithm from the <code>typ</code> it accepted, computes the thumbprint of the header <code>jwk</code>, prepends the known <code>urn:jkt:&lt;hash-algorithm&gt;:</code> prefix, and compares to <code>iss</code> by string equality.<a href="#section-3.6-12.1.1" class="pilcrow">¶</a></p>
+            <p id="section-3.6-12.1.1"><code>iss</code> (REQUIRED) - JWK Thumbprint URI of the signing key, in the format <code>urn:openid:sk:jkt:&lt;hash-algorithm&gt;:&lt;thumbprint&gt;</code> where the thumbprint is computed per <span>[<a href="#RFC7638" class="cite xref">RFC7638</a>]</span>. The hash algorithm in the URN MUST match the algorithm indicated by the JWT <code>typ</code>. The verifier knows the hash algorithm from the <code>typ</code> it accepted, computes the thumbprint of the header <code>jwk</code>, prepends the known <code>urn:openid:sk:jkt:&lt;hash-algorithm&gt;:</code> prefix, and compares to <code>iss</code> by string equality.<a href="#section-3.6-12.1.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-3.6-12.2">
             <p id="section-3.6-12.2.1"><code>iat</code> (REQUIRED) - Issued-at timestamp<a href="#section-3.6-12.2.1" class="pilcrow">¶</a></p>
@@ -1989,7 +1945,7 @@ Signature-Key: sig1=jwt;jwt="eyJ...", sig2=jwks_uri;id="https://example.com";dwk
 </td>
               <td class="text-left" rowspan="1" colspan="1">SHA-256</td>
               <td class="text-left" rowspan="1" colspan="1">
-                <code>urn:jkt:sha-256:</code>
+                <code>urn:openid:sk:jkt:sha-256:</code>
 </td>
             </tr>
             <tr>
@@ -1998,7 +1954,7 @@ Signature-Key: sig1=jwt;jwt="eyJ...", sig2=jwks_uri;id="https://example.com";dwk
 </td>
               <td class="text-left" rowspan="1" colspan="1">SHA-512</td>
               <td class="text-left" rowspan="1" colspan="1">
-                <code>urn:jkt:sha-512:</code>
+                <code>urn:openid:sk:jkt:sha-512:</code>
 </td>
             </tr>
           </tbody>
@@ -2028,7 +1984,7 @@ Signature-Key: sig1=jwt;jwt="eyJ...", sig2=jwks_uri;id="https://example.com";dwk
 <p id="section-3.6-24">JWT payload:<a href="#section-3.6-24" class="pilcrow">¶</a></p>
 <div class="lang-json sourcecode" id="section-3.6-25">
 <pre>{
-  "iss": "urn:jkt:sha-256:NzbLsXh8uDCcd-6MNwXF4W_7noWXFZAfHkxZsRGC9Xs",
+  "iss": "urn:openid:sk:jkt:sha-256:NzbLsXh8uDCcd-6MNwXF4W_7noWXFZAfHkxZsRGC9Xs",
   "iat": 1732210000,
   "exp": 1732296400,
   "cnf": {
@@ -2042,7 +1998,7 @@ Signature-Key: sig1=jwt;jwt="eyJ...", sig2=jwks_uri;id="https://example.com";dwk
 }
 </pre><a href="#section-3.6-25" class="pilcrow">¶</a>
 </div>
-<p id="section-3.6-26">In this example, the enclave holds a P-256 key (signed via hardware) and delegates to an Ed25519 ephemeral key (signed in software). The identity is <code>urn:jkt:sha-256:NzbLsXh8uDCcd-6MNwXF4W_7noWXFZAfHkxZsRGC9Xs</code>.<a href="#section-3.6-26" class="pilcrow">¶</a></p>
+<p id="section-3.6-26">In this example, the enclave holds a P-256 key (signed via hardware) and delegates to an Ed25519 ephemeral key (signed in software). The identity is <code>urn:openid:sk:jkt:sha-256:NzbLsXh8uDCcd-6MNwXF4W_7noWXFZAfHkxZsRGC9Xs</code>.<a href="#section-3.6-26" class="pilcrow">¶</a></p>
 <p id="section-3.6-27">The stable (enclave) key algorithm in the JWT <code>alg</code> header is determined by what the enclave hardware supports. This document's example uses <code>ES256</code> with a P-256 stable key delegating to an Ed25519 request key; deployments whose enclaves support Ed25519 (or other) stable-key algorithms should document this explicitly. The <code>cnf.jwk</code> request key is generated in software, and the device chooses its algorithm from those the verifier accepts (<a href="#algorithm-determination" class="auto internal xref">Section 3.4</a>, <a href="#accept-signature-alg" class="auto internal xref">Section 4.2</a>).<a href="#section-3.6-27" class="pilcrow">¶</a></p>
 <p id="section-3.6-28"><strong>Verification procedure:</strong><a href="#section-3.6-28" class="pilcrow">¶</a></p>
 <ol start="1" type="1" class="normal type-1" id="section-3.6-29">
@@ -2053,7 +2009,7 @@ Signature-Key: sig1=jwt;jwt="eyJ...", sig2=jwks_uri;id="https://example.com";dwk
             <p id="section-3.6-29.2.1">Check the <code>typ</code> header (e.g., <code>jkt-s256+jwt</code>). Reject if the type is not supported.<a href="#section-3.6-29.2.1" class="pilcrow">¶</a></p>
 </li>
           <li id="section-3.6-29.3">
-            <p id="section-3.6-29.3.1">Determine the hash algorithm and <code>iss</code> prefix from the <code>typ</code> (e.g., <code>jkt-s256+jwt</code> → SHA-256, <code>urn:jkt:sha-256:</code>)<a href="#section-3.6-29.3.1" class="pilcrow">¶</a></p>
+            <p id="section-3.6-29.3.1">Determine the hash algorithm and <code>iss</code> prefix from the <code>typ</code> (e.g., <code>jkt-s256+jwt</code> → SHA-256, <code>urn:openid:sk:jkt:sha-256:</code>)<a href="#section-3.6-29.3.1" class="pilcrow">¶</a></p>
 </li>
           <li id="section-3.6-29.4">
             <p id="section-3.6-29.4.1">Extract the <code>jwk</code> from the JWT header<a href="#section-3.6-29.4.1" class="pilcrow">¶</a></p>
@@ -2529,7 +2485,7 @@ Signature-Key: sig1=jwt;jwt="eyJ...", sig2=jwks_uri;id="https://example.com";dwk
         <h3 id="name-accept-signature-scheme">
 <a href="#section-4.1" class="section-number selfRef">4.1. </a><a href="#name-accept-signature-scheme" class="section-name selfRef">Accept-Signature-Scheme</a>
         </h3>
-<p id="section-4.1-1"><code>Accept-Signature-Scheme</code> is a List (<span>[<a href="#RFC9651" class="cite xref">RFC9651</a>]</span>, Section 3.1) of Tokens, each naming a scheme registered in the HTTP Signature-Key Scheme registry (<a href="#scheme-registry" class="auto internal xref">Section 9.2</a>). It states the Signature-Key schemes the server accepts.<a href="#section-4.1-1" class="pilcrow">¶</a></p>
+<p id="section-4.1-1"><code>Accept-Signature-Scheme</code> is a List (<span>[<a href="#RFC9651" class="cite xref">RFC9651</a>]</span>, Section 3.1) of Tokens, each naming a scheme registered in the Signature-Key Scheme registry (<a href="#scheme-registry" class="auto internal xref">Section 10.1</a>). It states the Signature-Key schemes the server accepts.<a href="#section-4.1-1" class="pilcrow">¶</a></p>
 <div class="lang-http sourcecode" id="section-4.1-2">
 <pre>Accept-Signature-Scheme: hwk, jwks_uri, jwt
 </pre><a href="#section-4.1-2" class="pilcrow">¶</a>
@@ -2770,10 +2726,10 @@ Accept-Signature-Scheme: hwk
         <h3 id="name-response-body">
 <a href="#section-5.2" class="section-number selfRef">5.2. </a><a href="#name-response-body" class="section-name selfRef">Response Body</a>
         </h3>
-<p id="section-5.2-1">Servers SHOULD use Problem Details <span>[<a href="#RFC9457" class="cite xref">RFC9457</a>]</span> (<code>application/problem+json</code>) for the response body when returning <code>Signature-Error</code>, and MAY use another representation where content negotiation or an existing error format requires it. The header, not the body, is the interoperable carrier. Where a Problem Details body is returned, its <code>type</code> member MUST be a URN of the form <code>urn:ietf:params:sig-error:&lt;error-code&gt;</code>, where <code>&lt;error-code&gt;</code> matches the <code>error</code> value in the header; a <code>type</code> of any other form cannot be interpreted against this document's registry.<a href="#section-5.2-1" class="pilcrow">¶</a></p>
+<p id="section-5.2-1">Servers SHOULD use Problem Details <span>[<a href="#RFC9457" class="cite xref">RFC9457</a>]</span> (<code>application/problem+json</code>) for the response body when returning <code>Signature-Error</code>, and MAY use another representation where content negotiation or an existing error format requires it. The header, not the body, is the interoperable carrier. Where a Problem Details body is returned, its <code>type</code> member MUST be a URN of the form <code>urn:openid:sk:sig-error:&lt;error-code&gt;</code>, where <code>&lt;error-code&gt;</code> matches the <code>error</code> value in the header; a <code>type</code> of any other form cannot be interpreted against the Signature Error Code registry (<a href="#error-code-registry" class="auto internal xref">Section 10.2</a>).<a href="#section-5.2-1" class="pilcrow">¶</a></p>
 <div class="lang-json sourcecode" id="section-5.2-2">
 <pre>{
-  "type": "urn:ietf:params:sig-error:unsupported_algorithm",
+  "type": "urn:openid:sk:sig-error:unsupported_algorithm",
   "title": "Unsupported signature algorithm",
   "status": 400,
   "detail": "The server does not support RS256"
@@ -3341,24 +3297,31 @@ Accept-Signature-Scheme: jwks_uri, jwt
         </table>
 </section>
 </div>
-<div id="scheme-registry">
-<section id="section-9.2">
-        <h3 id="name-signature-key-scheme-regist">
-<a href="#section-9.2" class="section-number selfRef">9.2. </a><a href="#name-signature-key-scheme-regist" class="section-name selfRef">Signature-Key Scheme Registry</a>
-        </h3>
-<p id="section-9.2-1">This document establishes the "HTTP Signature-Key Scheme" registry. This registry allows for the definition of additional key distribution schemes beyond those defined in this document.<a href="#section-9.2-1" class="pilcrow">¶</a></p>
-<div id="registration-procedure">
-<section id="section-9.2.1">
-          <h4 id="name-registration-procedure">
-<a href="#section-9.2.1" class="section-number selfRef">9.2.1. </a><a href="#name-registration-procedure" class="section-name selfRef">Registration Procedure</a>
-          </h4>
-<p id="section-9.2.1-1">New scheme registrations follow the Specification Required policy (<span>[<a href="#RFC8126" class="cite xref">RFC8126</a>]</span>, Section 4.6). See <a href="#designated-expert-instructions" class="auto internal xref">Section 9.5</a> for instructions to the designated expert.<a href="#section-9.2.1-1" class="pilcrow">¶</a></p>
 </section>
 </div>
+<div id="oidf-registries">
+<section id="section-10">
+      <h2 id="name-openid-foundation-registrie">
+<a href="#section-10" class="section-number selfRef">10. </a><a href="#name-openid-foundation-registrie" class="section-name selfRef">OpenID Foundation Registries</a>
+      </h2>
+<p id="section-10-1">This document establishes two registries maintained by the OpenID Foundation: the Signature-Key Scheme registry and the Signature Error Code registry.<a href="#section-10-1" class="pilcrow">¶</a></p>
+<blockquote id="section-10-2">
+        <p id="section-10-2.1"><strong>Editor's Note:</strong> The OpenID Foundation will need to create these registries. Their location and the address to which registration requests are sent are to be determined.<a href="#section-10-2.1" class="pilcrow">¶</a></p>
+</blockquote>
+<p id="section-10-3">Each value in the Signature Error Code registry is identified by the URN <code>urn:openid:sk:sig-error:&lt;error-code&gt;</code>, used as the Problem Details <code>type</code> (<span>[<a href="#RFC9457" class="cite xref">RFC9457</a>]</span>) in a response body that accompanies a <code>Signature-Error</code> header.<a href="#section-10-3" class="pilcrow">¶</a></p>
+<blockquote id="section-10-4">
+        <p id="section-10-4.1"><strong>Editor's Note:</strong> This document uses <code>urn:openid:sk:sig-error:</code> and <code>urn:openid:sk:jkt:</code> names. OpenID Foundation control of the <code>urn:openid</code> namespace is under discussion.<a href="#section-10-4.1" class="pilcrow">¶</a></p>
+</blockquote>
+<div id="scheme-registry">
+<section id="section-10.1">
+        <h3 id="name-signature-key-scheme-regist">
+<a href="#section-10.1" class="section-number selfRef">10.1. </a><a href="#name-signature-key-scheme-regist" class="section-name selfRef">Signature-Key Scheme Registry</a>
+        </h3>
+<p id="section-10.1-1">The "Signature-Key Scheme" registry holds the key distribution schemes that may appear in the <code>Signature-Key</code> header. New registrations follow the Specification Required policy (<span>[<a href="#RFC8126" class="cite xref">RFC8126</a>]</span>, Section 4.6). See <a href="#designated-expert-instructions" class="auto internal xref">Section 10.3</a> for instructions to the designated experts.<a href="#section-10.1-1" class="pilcrow">¶</a></p>
 <div id="initial-registry-contents">
-<section id="section-9.2.2">
+<section id="section-10.1.1">
           <h4 id="name-initial-registry-contents">
-<a href="#section-9.2.2" class="section-number selfRef">9.2.2. </a><a href="#name-initial-registry-contents" class="section-name selfRef">Initial Registry Contents</a>
+<a href="#section-10.1.1" class="section-number selfRef">10.1.1. </a><a href="#name-initial-registry-contents" class="section-name selfRef">Initial Registry Contents</a>
           </h4>
 <table class="center" id="table-4">
             <caption><a href="#table-4" class="selfRef">Table 4</a></caption>
@@ -3415,25 +3378,25 @@ Accept-Signature-Scheme: jwks_uri, jwt
 </section>
 </div>
 <div id="registration-template">
-<section id="section-9.2.3">
+<section id="section-10.1.2">
           <h4 id="name-registration-template">
-<a href="#section-9.2.3" class="section-number selfRef">9.2.3. </a><a href="#name-registration-template" class="section-name selfRef">Registration Template</a>
+<a href="#section-10.1.2" class="section-number selfRef">10.1.2. </a><a href="#name-registration-template" class="section-name selfRef">Registration Template</a>
           </h4>
-<span class="break"></span><dl class="dlCompact dlParallel" id="section-9.2.3-1">
-            <dt id="section-9.2.3-1.1">Scheme Name:</dt>
-            <dd style="margin-left: 1.5em" id="section-9.2.3-1.2">The token value used in the Signature-Key header<a href="#section-9.2.3-1.2" class="pilcrow">¶</a>
+<span class="break"></span><dl class="dlCompact dlParallel" id="section-10.1.2-1">
+            <dt id="section-10.1.2-1.1">Scheme Name:</dt>
+            <dd style="margin-left: 1.5em" id="section-10.1.2-1.2">The token value used in the Signature-Key header<a href="#section-10.1.2-1.2" class="pilcrow">¶</a>
 </dd>
             <dd class="break"></dd>
-<dt id="section-9.2.3-1.3">Description:</dt>
-            <dd style="margin-left: 1.5em" id="section-9.2.3-1.4">A brief description of the scheme<a href="#section-9.2.3-1.4" class="pilcrow">¶</a>
+<dt id="section-10.1.2-1.3">Description:</dt>
+            <dd style="margin-left: 1.5em" id="section-10.1.2-1.4">A brief description of the scheme<a href="#section-10.1.2-1.4" class="pilcrow">¶</a>
 </dd>
             <dd class="break"></dd>
-<dt id="section-9.2.3-1.5">Specification:</dt>
-            <dd style="margin-left: 1.5em" id="section-9.2.3-1.6">Reference to the specification defining the scheme<a href="#section-9.2.3-1.6" class="pilcrow">¶</a>
+<dt id="section-10.1.2-1.5">Specification:</dt>
+            <dd style="margin-left: 1.5em" id="section-10.1.2-1.6">Reference to the specification defining the scheme<a href="#section-10.1.2-1.6" class="pilcrow">¶</a>
 </dd>
             <dd class="break"></dd>
-<dt id="section-9.2.3-1.7">Parameters:</dt>
-            <dd style="margin-left: 1.5em" id="section-9.2.3-1.8">List of parameters defined for this scheme<a href="#section-9.2.3-1.8" class="pilcrow">¶</a>
+<dt id="section-10.1.2-1.7">Parameters:</dt>
+            <dd style="margin-left: 1.5em" id="section-10.1.2-1.8">List of parameters defined for this scheme<a href="#section-10.1.2-1.8" class="pilcrow">¶</a>
 </dd>
           <dd class="break"></dd>
 </dl>
@@ -3441,29 +3404,16 @@ Accept-Signature-Scheme: jwks_uri, jwt
 </div>
 </section>
 </div>
-<div id="urn-sub-namespace-registration">
-<section id="section-9.3">
-        <h3 id="name-urn-sub-namespace-registrat">
-<a href="#section-9.3" class="section-number selfRef">9.3. </a><a href="#name-urn-sub-namespace-registrat" class="section-name selfRef">URN Sub-namespace Registration</a>
-        </h3>
-<p id="section-9.3-1">This document registers the following URN sub-namespace in the "IETF URN Sub-namespace for Registered Protocol Parameter Identifiers" registry defined in <span>[<a href="#RFC3553" class="cite xref">RFC3553</a>]</span>.<a href="#section-9.3-1" class="pilcrow">¶</a></p>
-<p id="section-9.3-2">Registry name: sig-error<a href="#section-9.3-2" class="pilcrow">¶</a></p>
-<p id="section-9.3-3">Specification: [this document]<a href="#section-9.3-3" class="pilcrow">¶</a></p>
-<p id="section-9.3-4">Repository: [this document], Section on Error Codes<a href="#section-9.3-4" class="pilcrow">¶</a></p>
-<p id="section-9.3-5">Index value: Values are registered in the "Signature Error Code" registry defined in this document.<a href="#section-9.3-5" class="pilcrow">¶</a></p>
-<p id="section-9.3-6">The URN pattern is <code>urn:ietf:params:sig-error:&lt;error-code&gt;</code>, where <code>&lt;error-code&gt;</code> corresponds to a value in the Signature Error Code registry. These URNs are used as Problem Details <code>type</code> values (<span>[<a href="#RFC9457" class="cite xref">RFC9457</a>]</span>) in response bodies accompanying <code>Signature-Error</code> headers.<a href="#section-9.3-6" class="pilcrow">¶</a></p>
-</section>
-</div>
-<div id="signature-error-code-registry">
-<section id="section-9.4">
+<div id="error-code-registry">
+<section id="section-10.2">
         <h3 id="name-signature-error-code-regist">
-<a href="#section-9.4" class="section-number selfRef">9.4. </a><a href="#name-signature-error-code-regist" class="section-name selfRef">Signature Error Code Registry</a>
+<a href="#section-10.2" class="section-number selfRef">10.2. </a><a href="#name-signature-error-code-regist" class="section-name selfRef">Signature Error Code Registry</a>
         </h3>
-<p id="section-9.4-1">This document establishes the "Signature Error Code" registry. New values may be registered following the Expert Review policy (<span>[<a href="#RFC8126" class="cite xref">RFC8126</a>]</span>, Section 4.5). See <a href="#designated-expert-instructions" class="auto internal xref">Section 9.5</a> for instructions to the designated expert.<a href="#section-9.4-1" class="pilcrow">¶</a></p>
+<p id="section-10.2-1">The "Signature Error Code" registry holds the error code strings used as the <code>error</code> value of the <code>Signature-Error</code> header (<a href="#signature-error-http-response-header" class="auto internal xref">Section 5</a>). New values follow the Expert Review policy (<span>[<a href="#RFC8126" class="cite xref">RFC8126</a>]</span>, Section 4.5). See <a href="#designated-expert-instructions" class="auto internal xref">Section 10.3</a> for instructions to the designated experts.<a href="#section-10.2-1" class="pilcrow">¶</a></p>
 <div id="initial-registry-contents-1">
-<section id="section-9.4.1">
+<section id="section-10.2.1">
           <h4 id="name-initial-registry-contents-2">
-<a href="#section-9.4.1" class="section-number selfRef">9.4.1. </a><a href="#name-initial-registry-contents-2" class="section-name selfRef">Initial Registry Contents</a>
+<a href="#section-10.2.1" class="section-number selfRef">10.2.1. </a><a href="#name-initial-registry-contents-2" class="section-name selfRef">Initial Registry Contents</a>
           </h4>
 <table class="center" id="table-5">
             <caption><a href="#table-5" class="selfRef">Table 5</a></caption>
@@ -3578,21 +3528,21 @@ Accept-Signature-Scheme: jwks_uri, jwt
 </section>
 </div>
 <div id="registration-template-1">
-<section id="section-9.4.2">
+<section id="section-10.2.2">
           <h4 id="name-registration-template-2">
-<a href="#section-9.4.2" class="section-number selfRef">9.4.2. </a><a href="#name-registration-template-2" class="section-name selfRef">Registration Template</a>
+<a href="#section-10.2.2" class="section-number selfRef">10.2.2. </a><a href="#name-registration-template-2" class="section-name selfRef">Registration Template</a>
           </h4>
-<span class="break"></span><dl class="dlCompact dlParallel" id="section-9.4.2-1">
-            <dt id="section-9.4.2-1.1">Value:</dt>
-            <dd style="margin-left: 1.5em" id="section-9.4.2-1.2">The error code token used in the <code>Signature-Error</code> header and the <code>urn:ietf:params:sig-error:</code> URN<a href="#section-9.4.2-1.2" class="pilcrow">¶</a>
+<span class="break"></span><dl class="dlCompact dlParallel" id="section-10.2.2-1">
+            <dt id="section-10.2.2-1.1">Value:</dt>
+            <dd style="margin-left: 1.5em" id="section-10.2.2-1.2">The error code token used in the <code>Signature-Error</code> header and the <code>urn:openid:sk:sig-error:</code> URN<a href="#section-10.2.2-1.2" class="pilcrow">¶</a>
 </dd>
             <dd class="break"></dd>
-<dt id="section-9.4.2-1.3">Description:</dt>
-            <dd style="margin-left: 1.5em" id="section-9.4.2-1.4">A brief description of the error condition and when a verifier generates it<a href="#section-9.4.2-1.4" class="pilcrow">¶</a>
+<dt id="section-10.2.2-1.3">Description:</dt>
+            <dd style="margin-left: 1.5em" id="section-10.2.2-1.4">A brief description of the error condition and when a verifier generates it<a href="#section-10.2.2-1.4" class="pilcrow">¶</a>
 </dd>
             <dd class="break"></dd>
-<dt id="section-9.4.2-1.5">Reference:</dt>
-            <dd style="margin-left: 1.5em" id="section-9.4.2-1.6">Reference to the document or specification defining the error code<a href="#section-9.4.2-1.6" class="pilcrow">¶</a>
+<dt id="section-10.2.2-1.5">Reference:</dt>
+            <dd style="margin-left: 1.5em" id="section-10.2.2-1.6">Reference to the document or specification defining the error code<a href="#section-10.2.2-1.6" class="pilcrow">¶</a>
 </dd>
           <dd class="break"></dd>
 </dl>
@@ -3601,298 +3551,48 @@ Accept-Signature-Scheme: jwks_uri, jwt
 </section>
 </div>
 <div id="designated-expert-instructions">
-<section id="section-9.5">
+<section id="section-10.3">
         <h3 id="name-designated-expert-instructi">
-<a href="#section-9.5" class="section-number selfRef">9.5. </a><a href="#name-designated-expert-instructi" class="section-name selfRef">Designated Expert Instructions</a>
+<a href="#section-10.3" class="section-number selfRef">10.3. </a><a href="#name-designated-expert-instructi" class="section-name selfRef">Designated Expert Instructions</a>
         </h3>
-<p id="section-9.5-1">Registration requests for the registries established by this document are evaluated by a designated expert appointed by the IESG. The HTTP Signature-Key Scheme registry uses the Specification Required policy (<span>[<a href="#RFC8126" class="cite xref">RFC8126</a>]</span>, Section 4.6); the Signature Error Code registry uses the Expert Review policy (<span>[<a href="#RFC8126" class="cite xref">RFC8126</a>]</span>, Section 4.5).<a href="#section-9.5-1" class="pilcrow">¶</a></p>
-<p id="section-9.5-2">Registration requests should be sent to IANA, which will forward them to the designated expert. The expert is expected to respond within two weeks. Denials should include an explanation and, if applicable, suggestions for how the request could be revised to be successful.<a href="#section-9.5-2" class="pilcrow">¶</a></p>
-<p id="section-9.5-3">For all registrations, the designated expert should verify that:<a href="#section-9.5-3" class="pilcrow">¶</a></p>
+<p id="section-10.3-1">Registration requests for the registries established by this document are evaluated by designated experts appointed by the OpenID Foundation. The Signature-Key Scheme registry uses the Specification Required policy (<span>[<a href="#RFC8126" class="cite xref">RFC8126</a>]</span>, Section 4.6); the Signature Error Code registry uses the Expert Review policy (<span>[<a href="#RFC8126" class="cite xref">RFC8126</a>]</span>, Section 4.5).<a href="#section-10.3-1" class="pilcrow">¶</a></p>
+<p id="section-10.3-2">The experts are expected to respond within two weeks. Denials should include an explanation and, if applicable, suggestions for how the request could be revised to be successful.<a href="#section-10.3-2" class="pilcrow">¶</a></p>
+<p id="section-10.3-3">For all registrations, the designated experts should verify that:<a href="#section-10.3-3" class="pilcrow">¶</a></p>
 <ul class="compact">
-<li class="compact" id="section-9.5-4.1">The proposed value conforms to the registry's syntax and is not confusingly similar to an existing entry.<a href="#section-9.5-4.1" class="pilcrow">¶</a>
+<li class="compact" id="section-10.3-4.1">The proposed value conforms to the registry's syntax and is not confusingly similar to an existing entry.<a href="#section-10.3-4.1" class="pilcrow">¶</a>
 </li>
-          <li class="compact" id="section-9.5-4.2">The registration does not duplicate the semantics of an existing entry without clear justification.<a href="#section-9.5-4.2" class="pilcrow">¶</a>
+          <li class="compact" id="section-10.3-4.2">The registration does not duplicate the semantics of an existing entry without clear justification.<a href="#section-10.3-4.2" class="pilcrow">¶</a>
 </li>
         </ul>
-<p id="section-9.5-5">For the HTTP Signature-Key Scheme registry, the expert should additionally verify that the referenced specification is stable and freely available, describes the scheme in sufficient detail that interoperable, independent implementations are possible, and defines:<a href="#section-9.5-5" class="pilcrow">¶</a></p>
+<p id="section-10.3-5">For the Signature-Key Scheme registry, the experts should additionally verify that the referenced specification is stable and freely available, describes the scheme in sufficient detail that interoperable, independent implementations are possible, and defines:<a href="#section-10.3-5" class="pilcrow">¶</a></p>
 <ul class="compact">
-<li class="compact" id="section-9.5-6.1">How the verifier obtains the public key and establishes its authenticity.<a href="#section-9.5-6.1" class="pilcrow">¶</a>
+<li class="compact" id="section-10.3-6.1">How the verifier obtains the public key and establishes its authenticity.<a href="#section-10.3-6.1" class="pilcrow">¶</a>
 </li>
-          <li class="compact" id="section-9.5-6.2">All parameters used by the scheme, including which are required and which are optional.<a href="#section-9.5-6.2" class="pilcrow">¶</a>
+          <li class="compact" id="section-10.3-6.2">All parameters used by the scheme, including which are required and which are optional.<a href="#section-10.3-6.2" class="pilcrow">¶</a>
 </li>
-          <li class="compact" id="section-9.5-6.3">The security and privacy properties of the scheme, including the trust model (e.g., pseudonymous, URI-bound, or PKI-anchored) and any risks introduced by network fetches during verification.<a href="#section-9.5-6.3" class="pilcrow">¶</a>
+          <li class="compact" id="section-10.3-6.3">The security and privacy properties of the scheme, including the trust model (e.g., pseudonymous, URI-bound, or PKI-anchored) and any risks introduced by network fetches during verification.<a href="#section-10.3-6.3" class="pilcrow">¶</a>
 </li>
         </ul>
-<p id="section-9.5-7">For the Signature Error Code registry, the expert should additionally verify that:<a href="#section-9.5-7" class="pilcrow">¶</a></p>
+<p id="section-10.3-7">For the Signature Error Code registry, the experts should additionally verify that:<a href="#section-10.3-7" class="pilcrow">¶</a></p>
 <ul class="compact">
-<li class="compact" id="section-9.5-8.1">The error code is a lowercase token using only lowercase letters and underscore, consistent with the registry's existing entries.<a href="#section-9.5-8.1" class="pilcrow">¶</a>
+<li class="compact" id="section-10.3-8.1">The error code is a lowercase token using only lowercase letters and underscore, consistent with the registry's existing entries.<a href="#section-10.3-8.1" class="pilcrow">¶</a>
 </li>
-          <li class="compact" id="section-9.5-8.2">The error condition is broadly applicable to signed HTTP message exchanges rather than specific to a single application. The condition need not be a signature verification failure; it may concern any part of the exchange the verifier rejects, as <code>invalid_request</code> does.<a href="#section-9.5-8.2" class="pilcrow">¶</a>
+          <li class="compact" id="section-10.3-8.2">The error condition is broadly applicable to signed HTTP message exchanges rather than specific to a single application. The condition need not be a signature verification failure; it may concern any part of the exchange the verifier rejects, as <code>invalid_request</code> does.<a href="#section-10.3-8.2" class="pilcrow">¶</a>
 </li>
-          <li class="compact" id="section-9.5-8.3">The description makes clear when a verifier generates the error, and the error does not leak sensitive information to unauthenticated callers.<a href="#section-9.5-8.3" class="pilcrow">¶</a>
+          <li class="compact" id="section-10.3-8.3">The description makes clear when a verifier generates the error, and the error does not leak sensitive information to unauthenticated callers.<a href="#section-10.3-8.3" class="pilcrow">¶</a>
 </li>
         </ul>
 </section>
 </div>
 </section>
 </div>
-<div id="document-history">
-<section id="section-10">
-      <h2 id="name-document-history">
-<a href="#section-10" class="section-number selfRef">10. </a><a href="#name-document-history" class="section-name selfRef">Document History</a>
-      </h2>
-<p id="section-10-1"><em>Note: This section is to be removed before publishing as an RFC.</em><a href="#section-10-1" class="pilcrow">¶</a></p>
-<ul class="normal">
-<li class="normal" id="section-10-2.1">
-          <p id="section-10-2.1.1">draft-hardt-httpbis-signature-key-09<a href="#section-10-2.1.1" class="pilcrow">¶</a></p>
-<ul class="compact normal">
-<li class="compact normal" id="section-10-2.1.2.1">Editorial, no normative change. Examples now carry the REQUIRED <code>alg</code> member and use <code>Ed25519</code> in place of <code>EdDSA</code>; the self-jwt example matches the AAuth Events event token; RFC 9651 replaces RFC 8941 as the Structured Fields reference; the JWT error codes (<code>invalid_jwt</code>, <code>expired_jwt</code>, <code>revoked_jwt</code>, <code>clock_skew</code>) and <code>unknown_key</code> state that they apply to self-jwt; <code>exp</code> validation in the jwt and self-jwt procedures is unconditional, since <code>exp</code> is REQUIRED; prose names schemes as "the <code>jwt</code> scheme" rather than <code>scheme=jwt</code>.<a href="#section-10-2.1.2.1" class="pilcrow">¶</a>
-</li>
-            <li class="compact normal" id="section-10-2.1.2.2">Added the <code>revoked_jwt</code> error code, for a JWT that verifies and has not expired but that the verifier has been told its issuer withdrew. <code>invalid_jwt</code> and <code>expired_jwt</code> both describe the assertion itself, so a verifier acting on a revocation had to report one of them and a caller reading either had no reason not to retry with the same JWT. How the verifier learns of the withdrawal is left to the application protocol.<a href="#section-10-2.1.2.2" class="pilcrow">¶</a>
-</li>
-            <li class="compact normal" id="section-10-2.1.2.3">Added the <code>clock_skew</code> error code (issue 38): a JWT <code>iat</code>, or a signature <code>created</code>, further ahead of the verifier's clock than its validity window. Distinct from <code>invalid_jwt</code>, <code>expired_jwt</code> and <code>invalid_signature</code> because a fresh assertion from the same issuer carries the same skew, while waiting out the difference — readable from the response <code>Date</code> header — makes the same assertion acceptable. A verifier that bounds <code>iat</code> SHOULD use the <code>created</code> window.<a href="#section-10-2.1.2.3" class="pilcrow">¶</a>
-</li>
-          </ul>
-</li>
-        <li class="normal" id="section-10-2.2">
-          <p id="section-10-2.2.1">draft-hardt-httpbis-signature-key-08<a href="#section-10-2.2.1" class="pilcrow">¶</a></p>
-</li>
-      </ul>
-<p id="section-10-3">Not backward compatible with -07. Breaking changes are listed first.<a href="#section-10-3" class="pilcrow">¶</a></p>
-<p id="section-10-4">Breaking changes:<a href="#section-10-4" class="pilcrow">¶</a></p>
-<ul class="compact">
-<li class="compact" id="section-10-5.1">Removed the <code>sigkey</code> Accept-Signature parameter and its registry entry. A parameter value is a bare Item and cannot be a list, so <code>sigkey</code> could name only one scheme. Use <code>Accept-Signature-Scheme</code> and <code>Accept-Signature-Alg</code>, which are Lists of Tokens and let a client select before it signs rather than after a rejection.<a href="#section-10-5.1" class="pilcrow">¶</a>
-</li>
-        <li class="compact" id="section-10-5.2">Removed the <code>supported_algorithms</code> member of <code>Signature-Error</code>, added in -04. Use <code>Accept-Signature-Alg</code>, which works on a challenge and on an error alike.<a href="#section-10-5.2" class="pilcrow">¶</a>
-</li>
-        <li class="compact" id="section-10-5.3">Made the hwk <code>alg</code> parameter REQUIRED and fully specified. It was forbidden in -06 and -07, so an hwk key serialized per -07 is rejected by a -08 verifier, and one serialized per -08 is rejected by a -07 verifier. There is nothing to negotiate over, so both ends of a deployment move together.<a href="#section-10-5.3" class="pilcrow">¶</a>
-</li>
-        <li class="compact" id="section-10-5.4">Forbade the polymorphic <code>EdDSA</code> identifier, deprecated by <span>[<a href="#RFC9864" class="cite xref">RFC9864</a>]</span>. Use <code>Ed25519</code> or <code>Ed448</code>.<a href="#section-10-5.4" class="pilcrow">¶</a>
-</li>
-        <li class="compact" id="section-10-5.5">Required verifiers to take the algorithm from the JWK <code>alg</code> rather than derive it from <code>kty</code> and <code>crv</code>, and to reject a JWK whose <code>kty</code> or <code>crv</code> disagrees with its <code>alg</code>.<a href="#section-10-5.5" class="pilcrow">¶</a>
-</li>
-        <li class="compact" id="section-10-5.6">Required RSA <code>alg</code> to name both padding and hash, for example <code>PS256</code> or <code>RS256</code>. A key type of <code>RSA</code> alone is no longer sufficient.<a href="#section-10-5.6" class="pilcrow">¶</a>
-</li>
-        <li class="compact" id="section-10-5.7">Forbade symmetric algorithms: the <code>oct</code> key type and the JOSE MAC identifiers. Every scheme here distributes a public key, and a shared secret handed to the verifier proves nothing.<a href="#section-10-5.7" class="pilcrow">¶</a>
-</li>
-        <li class="compact" id="section-10-5.8">Forbade the <code>none</code> algorithm and any algorithm whose JOSE Implementation Requirement is <code>Prohibited</code>, as <span>[<a href="#RFC9421" class="cite xref">RFC9421</a>]</span>, Section 3.3.7 requires of a JWS algorithm used for an HTTP Message Signature. Gave the rule its response-side half: a server MUST NOT list such an algorithm in <code>Accept-Signature-Alg</code>, which would otherwise advertise that it accepts unsigned requests as signed.<a href="#section-10-5.8" class="pilcrow">¶</a>
-</li>
-        <li class="compact" id="section-10-5.9">Named the registry these identifiers come from, citing the IANA "JSON Web Signature and Encryption Algorithms" registry itself rather than <span>[<a href="#RFC7518" class="cite xref">RFC7518</a>]</span>, which established it but no longer holds all of it. This document uses the JOSE signing algorithms of <span>[<a href="#RFC9421" class="cite xref">RFC9421</a>]</span>, Section 3.3.7 and does not use the HTTP Signature Algorithms registry.<a href="#section-10-5.9" class="pilcrow">¶</a>
-</li>
-        <li class="compact" id="section-10-5.10">Corrected <code>Accept-Signature-Alg</code> to carry identifiers from that same JOSE registry rather than from the HTTP Signature Algorithms registry. A server has to advertise algorithms in the namespace a conveyed key uses, or a client cannot compare what the server accepts against the keys it holds.<a href="#section-10-5.10" class="pilcrow">¶</a>
-</li>
-        <li class="compact" id="section-10-5.11">Replaced the requirement that a Signature-Input <code>alg</code> parameter be "consistent with the key material" with the rule of <span>[<a href="#RFC9421" class="cite xref">RFC9421</a>]</span>, Section 3.3.7: signers MUST NOT send it and verifiers MUST ignore it. The consistency rule had no testable meaning, since Section 3.3.7 states that JWA values are not registered in the HTTP Signature Algorithms registry and so no mapping between the two namespaces exists. Cited Section 1.4, which names deriving the algorithm from the key material as one of the three approaches an application may take.<a href="#section-10-5.11" class="pilcrow">¶</a>
-</li>
-        <li class="compact" id="section-10-5.12">Removed the Editor's Note that made the post-quantum paragraph contingent on ML-DSA being registered for HTTP Message Signatures. Under <span>[<a href="#RFC9421" class="cite xref">RFC9421</a>]</span>, Section 3.3.7 the JOSE path never consults that registry, so the pending registration does not gate ML-DSA here: <span>[<a href="#RFC9964" class="cite xref">RFC9964</a>]</span> registers ML-DSA in the JOSE registry, which is the one that applies.<a href="#section-10-5.12" class="pilcrow">¶</a>
-</li>
-        <li class="compact" id="section-10-5.13">Raised <code>signature-key</code> coverage from SHOULD to MUST on both sides: signers MUST include it as a covered component and verifiers MUST reject requests where it is not covered. The scheme-substitution and identity-substitution attacks in <a href="#signature-key-integrity" class="auto internal xref">Section 7.8</a> succeed against any verifier that accepts an uncovered header, so no valid reason to ignore the requirement exists. This also removes an internal contradiction, since <a href="#accept-signature-scheme" class="auto internal xref">Section 4.1</a> already described coverage as a requirement of this specification.<a href="#section-10-5.13" class="pilcrow">¶</a>
-</li>
-        <li class="compact" id="section-10-5.14">Raised <code>exp</code> from a member of the "standard claims" SHOULD list to MUST in the jwt and self-jwt schemes. For jwt, <code>exp</code> is what bounds acceptance of the confirmation key the assertion carries.<a href="#section-10-5.14" class="pilcrow">¶</a>
-</li>
-        <li class="compact" id="section-10-5.15">Raised the hwk <code>kid</code> prohibition from SHOULD NOT to MUST NOT. The key is inline, so a <code>kid</code> selects nothing and a disagreeing <code>kid</code> has no defined resolution.<a href="#section-10-5.15" class="pilcrow">¶</a>
-</li>
-        <li class="compact" id="section-10-5.16">Raised rejection of a malformed JWT from SHOULD to MUST. A value that does not parse as a JWT cannot be verified, so the SHOULD had no exception case; the early-rejection rationale was the point being made and is retained as such.<a href="#section-10-5.16" class="pilcrow">¶</a>
-</li>
-        <li class="compact" id="section-10-5.17">Raised cache limits from SHOULD to MUST. Cache entries are created by unauthenticated callers.<a href="#section-10-5.17" class="pilcrow">¶</a>
-</li>
-        <li class="compact" id="section-10-5.18">Required the Problem Details <code>type</code> member, where a Problem Details body is returned, to be the <code>urn:ietf:params:sig-error:</code> URN form. Whether to return that body remains a SHOULD; the format of the member, once present, is not optional, since another form cannot be resolved against the registry.<a href="#section-10-5.18" class="pilcrow">¶</a>
-</li>
-      </ul>
-<p id="section-10-6">Other changes:<a href="#section-10-6" class="pilcrow">¶</a></p>
-<ul class="normal">
-<li class="normal" id="section-10-7.1">Required a verifier resolving a key from a JWKS to select the member matching <code>kid</code> without requiring any other member to be usable, and forbade failing because an unselected member names an unimplemented <code>kty</code> or <code>alg</code>. Without it no issuer could add a post-quantum key alongside a classical one, since doing so would break every verifier that does not implement the new type, including those that were only ever going to use the classical key. Noted that an unknown member within a single JWK is ignored per <span>[<a href="#RFC7517" class="cite xref">RFC7517</a>]</span>, Section 4, which is distinct from a member this document forbids.<a href="#section-10-7.1" class="pilcrow">¶</a>
-</li>
-        <li class="normal" id="section-10-7.2">Stated that an <code>Accept-Signature-Alg</code> Token is the registered identifier verbatim, case included: <code>ES256</code>, not <code>es256</code>. Structured Field parsing preserves a Token's case, and the value is compared against the <code>alg</code> member of a JWK, a case-sensitive JSON string, so a case-folded token matches no key.<a href="#section-10-7.2" class="pilcrow">¶</a>
-</li>
-        <li class="normal" id="section-10-7.3">Corrected the claim that <code>kty</code> and <code>crv</code> underdetermine the algorithm for EC keys. Within JOSE they do not: <code>ES256</code>, <code>ES384</code>, and <code>ES512</code> correspond one to one with <code>P-256</code>, <code>P-384</code>, and <code>P-521</code>, and no registered signing algorithm pairs a curve with another hash. Genuine underdetermination is limited to RSA, which has no <code>crv</code>, and to the <code>AKP</code> key type of <span>[<a href="#RFC9964" class="cite xref">RFC9964</a>]</span>.<a href="#section-10-7.3" class="pilcrow">¶</a>
-</li>
-        <li class="normal" id="section-10-7.4">Stated that requiring <code>alg</code> of every conveyed key is therefore a choice rather than a necessity, and gave the reasons in a new Design Rationale section, <a href="#why-alg-is-required" class="auto internal xref">Appendix A.11</a>: the set of underdetermined key types grows as algorithms are registered, <code>Accept-Signature-Alg</code> comparison has to be total, a verifier keeps one code path, and the signer bears no cost. Said plainly that this tightens <span>[<a href="#RFC9864" class="cite xref">RFC9864</a>]</span>, which RECOMMENDS rather than requires the member.<a href="#section-10-7.4" class="pilcrow">¶</a>
-</li>
-        <li class="normal" id="section-10-7.5">Required a verifier to reject an <code>alg</code> it does not support with <code>unsupported_algorithm</code>, and stated that <code>Accept-Signature-Alg</code> names exactly that set, neither a subset nor a superset. Replaced the vague "validate the algorithm against policy" verifier obligations with the specific checks.<a href="#section-10-7.5" class="pilcrow">¶</a>
-</li>
-        <li class="normal" id="section-10-7.6">Stated where <code>alg</code> comes from in each scheme, and that jwks_uri, jwks, and self-jwt have no in-band channel for it: the resolved JWKS entry is the only source, so adopting those schemes means publishing a key that carries <code>alg</code> rather than pointing at one that omits it. Only the key the <code>kid</code> selects is subject to the requirement, so an existing metadata document can be reused by adding a conforming key.<a href="#section-10-7.6" class="pilcrow">¶</a>
-</li>
-        <li class="normal" id="section-10-7.7">Corrected the <code>Accept-Signature-Alg</code> examples, which still used HTTP Signature Algorithms registry identifiers (<code>ed25519</code>, <code>ecdsa-p256-sha256</code>, <code>rsa-v1_5-sha256</code>) after the header was defined to carry JOSE identifiers.<a href="#section-10-7.7" class="pilcrow">¶</a>
-</li>
-        <li class="normal" id="section-10-7.8">Rewrote the justification in Algorithm Determination. <span>[<a href="#RFC9864" class="cite xref">RFC9864</a>]</span> RECOMMENDS rather than requires the JWK <code>alg</code> member, and allows a deployment to rely on some other mechanism for ensuring a key is used as intended, so citing it as the basis for a MUST overstated it. The requirement now says what it is — a tightening — and gives the reason: keys conveyed in band come from a party the verifier has no prior relationship with, so no such other mechanism exists, and <code>kty</code> and <code>crv</code> underdetermine the algorithm for RSA, EC, and <code>AKP</code> keys alike. Noted that <span>[<a href="#I-D.richer-oauth-httpsig" class="cite xref">I-D.richer-oauth-httpsig</a>]</span> reaches the same requirement independently for JWK-bound keys.<a href="#section-10-7.8" class="pilcrow">¶</a>
-</li>
-        <li class="normal" id="section-10-7.9">Audited every BCP 14 SHOULD against RFC 2119 Section 6. Each retained SHOULD now names the circumstance under which it may be ignored: omitting <code>Signature-Error</code> or <code>required_input</code> where diagnostics to an unauthenticated caller are a disclosure risk, returning a non-Problem-Details body under content negotiation, the general-purpose verifier that has no authorized-origin list to check <code>id</code> against, and the deployment that keeps an inline scheme because it has confirmed its headers fit.<a href="#section-10-7.9" class="pilcrow">¶</a>
-</li>
-        <li class="normal" id="section-10-7.10">Downgraded to lowercase the statements that were not interoperability requirements, per RFC 2119 Section 6 and the RFC 8174 convention that only uppercase is normative: single-signature deployment advice, the recommendation to document enclave stable-key algorithms, the "shortest practical lifetime" guidance, which was unmeasurable as written, and header buffer sizing.<a href="#section-10-7.10" class="pilcrow">¶</a>
-</li>
-        <li class="normal" id="section-10-7.11">Grounded the <code>typ</code> header check of the jwt and self-jwt schemes in the JWT BCP: verifiers SHOULD require an expected <code>typ</code>, per the explicit-typing guidance of <span>[<a href="#RFC8725" class="cite xref">RFC8725</a>]</span>, Section 3.11. The check is a token-confusion defence, not the optimization the text previously called it.<a href="#section-10-7.11" class="pilcrow">¶</a>
-</li>
-        <li class="normal" id="section-10-7.12">Corrected the layered cryptographic agility rationale: post-quantum verification is not the expensive part, since ML-DSA verification is comparable to Ed25519. What caching saves the verifier is the assertion's bytes on the wire and the repeated resolution, not verification time. The signer's per-request cost is time and the verifier's is size.<a href="#section-10-7.12" class="pilcrow">¶</a>
-</li>
-        <li class="normal" id="section-10-7.13">Corrected the basis of the classical hot path: what bounds exposure is the lifetime of the confirmation key, not the expiry of the assertion carrying it. A signer that rebinds one long-lived key into successive assertions leaves that key acceptable indefinitely whatever each <code>exp</code> says, and gains nothing from short assertion lifetimes. jkt-jwt has the intended shape by construction.<a href="#section-10-7.13" class="pilcrow">¶</a>
-</li>
-        <li class="normal" id="section-10-7.14">
-          <p id="section-10-7.14.1">Removed the archived IETF 125 presentation from the repository.<a href="#section-10-7.14.1" class="pilcrow">¶</a></p>
-</li>
-        <li class="normal" id="section-10-7.15">
-          <p id="section-10-7.15.1">Added the <code>jwks</code> scheme: a direct JWKS fetch whose HTTPS <code>url</code> is both the signer identity and the key location, under the same egress-admission rules as <code>jwks_uri</code>.<a href="#section-10-7.15.1" class="pilcrow">¶</a></p>
-</li>
-        <li class="normal" id="section-10-7.16">
-          <p id="section-10-7.16.1">Stated that the jwks <code>url</code> is compared by byte equality as presented, with no canonicalization.<a href="#section-10-7.16.1" class="pilcrow">¶</a></p>
-</li>
-        <li class="normal" id="section-10-7.17">
-          <p id="section-10-7.17.1">Required the discovery metadata document to contain <code>issuer</code> and <code>jwks_uri</code>, and required verifiers to reject a document whose <code>issuer</code> does not match the identity it was fetched under — the check of <span>[<a href="#RFC8414" class="cite xref">RFC8414</a>]</span>, Section 3.3 — with the new <code>issuer_missing</code> and <code>issuer_mismatch</code> error codes. Applies to jwks_uri, jwt, and self-jwt discovery. Addresses issue #12.<a href="#section-10-7.17.1" class="pilcrow">¶</a></p>
-</li>
-        <li class="normal" id="section-10-7.18">
-          <p id="section-10-7.18.1">Added the <code>unsupported_scheme</code> error code and made unknown-scheme rejection mandatory and conformance-testable, scoped to the <code>Signature-Key</code> member the verifier selected. A member the verifier did not select is ignored, so a signer can offer a signature under a new scheme without breaking verifiers that lack it.<a href="#section-10-7.18.1" class="pilcrow">¶</a></p>
-</li>
-        <li class="normal" id="section-10-7.19">
-          <p id="section-10-7.19.1">Added an Algorithm Determination section as the single home for the fully-specified algorithm rules, referenced from every scheme that conveys or references a JWK.<a href="#section-10-7.19.1" class="pilcrow">¶</a></p>
-</li>
-        <li class="normal" id="section-10-7.20">
-          <p id="section-10-7.20.1">Required defined rejection of unimplemented JWK key types, including <code>AKP</code> <span>[<a href="#RFC9964" class="cite xref">RFC9964</a>]</span>, reported as <code>unsupported_algorithm</code>.<a href="#section-10-7.20.1" class="pilcrow">¶</a></p>
-</li>
-        <li class="normal" id="section-10-7.21">
-          <p id="section-10-7.21.1">Noted that the ML-DSA identifiers of <span>[<a href="#RFC9964" class="cite xref">RFC9964</a>]</span> satisfy the rule without special treatment. Added a deployment consideration on post-quantum key and signature sizes.<a href="#section-10-7.21.1" class="pilcrow">¶</a></p>
-</li>
-        <li class="normal" id="section-10-7.22">
-          <p id="section-10-7.22.1">Added assertion caching as a strawman for discussion: the <code>cached</code> scheme, the <code>cache</code> signal on jwt and jkt-jwt, the <code>Signature-Key-Cache</code> response header, the <code>cache_miss</code> error, and the resolution and validation model. A JWT is cacheable only if it carries a <code>jti</code>; self-jwt is excluded, its key being already cacheable on <code>iss</code> and <code>kid</code> and its claims request-specific. Implementation is optional; the degradation behavior is not. Whether this is the right layer for caching is an open question.<a href="#section-10-7.22.1" class="pilcrow">¶</a></p>
-</li>
-        <li class="normal" id="section-10-7.23">
-          <p id="section-10-7.23.1">Distinguished the cache entry's expiry from the assertion's: a verifier still holding the entry resolves it and lets validation reject an expired assertion, while one that has evicted it returns <code>cache_miss</code> and the caller resends in full.<a href="#section-10-7.23.1" class="pilcrow">¶</a></p>
-</li>
-        <li class="normal" id="section-10-7.24">
-          <p id="section-10-7.24.1">Made <code>cached</code> in <code>Accept-Signature-Scheme</code> a capability announcement: a client cannot present it until a verifier has issued it a cache identifier.<a href="#section-10-7.24.1" class="pilcrow">¶</a></p>
-</li>
-        <li class="normal" id="section-10-7.25">
-          <p id="section-10-7.25.1">Bounded verifier-side cache state: a caller can mint an assertion, and so a cache entry, per request, so the cache limits apply to assertion caching and a verifier should bound entries per confirmation key.<a href="#section-10-7.25.1" class="pilcrow">¶</a></p>
-</li>
-        <li class="normal" id="section-10-7.26">
-          <p id="section-10-7.26.1">Specified client behaviour when a response carries both <code>WWW-Authenticate</code> and a signature challenge: alternatives where the auth-scheme authenticates, in which case the client signs rather than presenting the credential, and complements where it does not, such as a payment challenge, in which case the client satisfies both. Addresses issue #17.<a href="#section-10-7.26.1" class="pilcrow">¶</a></p>
-</li>
-        <li class="normal" id="section-10-7.27">
-          <p id="section-10-7.27.1">Stated what <code>keyid</code> (<span>[<a href="#RFC9421" class="cite xref">RFC9421</a>]</span>, Section 5.1) means alongside <code>Signature-Key</code>: a server SHOULD NOT send it, a <code>keyid</code> in <code>Signature-Input</code> MUST identify the same key as the <code>Signature-Key</code> member for that label, and the verifier takes the key from <code>Signature-Key</code>.<a href="#section-10-7.27.1" class="pilcrow">¶</a></p>
-</li>
-        <li class="normal" id="section-10-7.28">
-          <p id="section-10-7.28.1">Made the scheme preference order in <code>Accept-Signature-Scheme</code> non-binding on the client. The order is the server's preference, while the choice of scheme decides whether the signer is identified, which is the client's to make.<a href="#section-10-7.28.1" class="pilcrow">¶</a></p>
-</li>
-        <li class="normal" id="section-10-7.29">
-          <p id="section-10-7.29.1">Had a server that sends <code>Accept-Signature-Alg</code> not send the <code>alg</code> parameter of <code>Accept-Signature</code>, which names algorithms in the HTTP Signature Algorithms registry this document does not use; a client MAY ignore an <code>alg</code> received alongside <code>Accept-Signature-Alg</code>.<a href="#section-10-7.29.1" class="pilcrow">¶</a></p>
-</li>
-        <li class="normal" id="section-10-7.30">
-          <p id="section-10-7.30.1">Expanded the Introduction to state the gaps this document addresses and the invariants that follow.<a href="#section-10-7.30.1" class="pilcrow">¶</a></p>
-</li>
-        <li class="normal" id="section-10-7.31">
-          <p id="section-10-7.31.1">Added rationale for a scheme token rather than a header per scheme, for carrying the accepted sets in header fields rather than in parameters or error members, for layered cryptographic agility, for the verifier issuing the cache identifier rather than deriving it from the assertion as an entity tag would be, and for not reserving grease values.<a href="#section-10-7.31.1" class="pilcrow">¶</a></p>
-</li>
-        <li class="normal" id="section-10-7.32">
-          <p id="section-10-7.32.1">Gave the SHOULD for sending <code>Accept-Signature-Scheme</code> and <code>Accept-Signature-Alg</code> on an error response its exception case, per RFC 2119 Section 6: a server may withhold the header where enumerating what it accepts to an unauthenticated caller is a disclosure risk.<a href="#section-10-7.32.1" class="pilcrow">¶</a></p>
-</li>
-        <li class="normal" id="section-10-7.33">
-          <p id="section-10-7.33.1">Corrected the Accept-Signature parameter name from <code>algs</code> to <code>alg</code>, per <span>[<a href="#RFC9421" class="cite xref">RFC9421</a>]</span>, Section 5.1.<a href="#section-10-7.33.1" class="pilcrow">¶</a></p>
-</li>
-        <li class="normal" id="section-10-7.34">
-          <p id="section-10-7.34.1">Converted internal cross-references to mmark xref syntax so they render as section numbers.<a href="#section-10-7.34.1" class="pilcrow">¶</a></p>
-</li>
-        <li class="normal" id="section-10-7.35">
-          <p id="section-10-7.35.1">IANA review feedback: added Designated Expert Instructions for the HTTP Signature-Key Scheme and Signature Error Code registries per RFC 8126 Section 4.5.<a href="#section-10-7.35.1" class="pilcrow">¶</a></p>
-</li>
-        <li class="normal" id="section-10-7.36">
-          <p id="section-10-7.36.1">Changed the Signature Error Code registry policy from Specification Required to Expert Review.<a href="#section-10-7.36.1" class="pilcrow">¶</a></p>
-</li>
-        <li class="normal" id="section-10-7.37">
-          <p id="section-10-7.37.1">Added a registration template to the Signature Error Code registry.<a href="#section-10-7.37.1" class="pilcrow">¶</a></p>
-</li>
-        <li class="normal" id="section-10-7.38">
-          <p id="section-10-7.38.1">draft-hardt-httpbis-signature-key-07<a href="#section-10-7.38.1" class="pilcrow">¶</a></p>
-<ul class="compact normal">
-<li class="compact normal" id="section-10-7.38.2.1">Editorial. Noted in the Introduction that the mechanisms defined here are used by other specifications, citing the AAuth protocol <span>[<a href="#I-D.hardt-oauth-aauth-protocol" class="cite xref">I-D.hardt-oauth-aauth-protocol</a>]</span> and Email Verification <span>[<a href="#I-D.hardt-email-verification" class="cite xref">I-D.hardt-email-verification</a>]</span>. No normative change.<a href="#section-10-7.38.2.1" class="pilcrow">¶</a>
-</li>
-          </ul>
-</li>
-        <li class="normal" id="section-10-7.39">
-          <p id="section-10-7.39.1">draft-hardt-httpbis-signature-key-06<a href="#section-10-7.39.1" class="pilcrow">¶</a></p>
-<ul class="compact normal">
-<li class="compact normal" id="section-10-7.39.2.1">Added the <code>self-jwt</code> scheme for self-issued JWTs where the signer and the JWT issuer are the same party. The JWT signing key, discovered via <code>{iss}/.well-known/{dwk}</code>, is reused as the HTTP signing key, and no <code>cnf</code> claim is present.<a href="#section-10-7.39.2.1" class="pilcrow">¶</a>
-</li>
-          </ul>
-</li>
-        <li class="normal" id="section-10-7.40">
-          <p id="section-10-7.40.1">draft-hardt-httpbis-signature-key-05<a href="#section-10-7.40.1" class="pilcrow">¶</a></p>
-<ul class="compact normal">
-<li class="compact normal" id="section-10-7.40.2.1">Incorporated implementer feedback from Joshua Gay (sidecat), and added him to the acknowledgments.<a href="#section-10-7.40.2.1" class="pilcrow">¶</a>
-</li>
-            <li class="compact normal" id="section-10-7.40.2.2">Added a mandatory egress-admission checklist to the <code>jwks_uri</code> SSRF risk bullet: HTTPS, size and timeout limits, redirect policy, private and loopback address rejection, DNS rebinding defense, and cross-origin JWKS admission.<a href="#section-10-7.40.2.2" class="pilcrow">¶</a>
-</li>
-            <li class="compact normal" id="section-10-7.40.2.3">Added a once-per-minute JWKS fetch floor, and a same-<code>kid</code> refresh rule allowing one refresh and retry before returning <code>unknown_key</code> or <code>invalid_jwt</code>, subject to that floor and to egress-admission policy.<a href="#section-10-7.40.2.3" class="pilcrow">¶</a>
-</li>
-            <li class="compact normal" id="section-10-7.40.2.4">Noted that the stable (enclave) key algorithm in <code>jkt-jwt</code> is enclave-determined, and that deployments supporting Ed25519 or other stable-key algorithms SHOULD document this.<a href="#section-10-7.40.2.4" class="pilcrow">¶</a>
-</li>
-          </ul>
-</li>
-        <li class="normal" id="section-10-7.41">
-          <p id="section-10-7.41.1">draft-hardt-httpbis-signature-key-04<a href="#section-10-7.41.1" class="pilcrow">¶</a></p>
-<ul class="compact normal">
-<li class="compact normal" id="section-10-7.41.2.1">Renamed the specification from "HTTP Signature-Key Header" to "HTTP Signature Keys".<a href="#section-10-7.41.2.1" class="pilcrow">¶</a>
-</li>
-            <li class="compact normal" id="section-10-7.41.2.2">Added the <code>sigkey</code> parameter to Accept-Signature (<span>[<a href="#RFC9421" class="cite xref">RFC9421</a>]</span>, Section 5) with three values: <code>jkt</code> (pseudonymous), <code>uri</code> (URI-identified), and <code>x509</code> (PKI certificate), and registered it in the HTTP Signature Metadata Parameters registry.<a href="#section-10-7.41.2.2" class="pilcrow">¶</a>
-</li>
-            <li class="compact normal" id="section-10-7.41.2.3">Added the Signature-Error response header and established the Signature Error Code registry.<a href="#section-10-7.41.2.3" class="pilcrow">¶</a>
-</li>
-            <li class="compact normal" id="section-10-7.41.2.4">Added an incremental adoption section describing zero-coordination deployment via 429, 401, and 402 responses.<a href="#section-10-7.41.2.4" class="pilcrow">¶</a>
-</li>
-            <li class="compact normal" id="section-10-7.41.2.5">Added privacy considerations for key thumbprint tracking, agent identity disclosure, and the JWKS fetch side channel.<a href="#section-10-7.41.2.5" class="pilcrow">¶</a>
-</li>
-          </ul>
-</li>
-        <li class="normal" id="section-10-7.42">
-          <p id="section-10-7.42.1">draft-hardt-httpbis-signature-key-03<a href="#section-10-7.42.1" class="pilcrow">¶</a></p>
-<ul class="compact normal">
-<li class="compact normal" id="section-10-7.42.2.1">Added the <code>jkt-jwt</code> scheme for self-issued key delegation, with a TOFU reference to <span>[<a href="#RFC7435" class="cite xref">RFC7435</a>]</span>.<a href="#section-10-7.42.2.1" class="pilcrow">¶</a>
-</li>
-            <li class="compact normal" id="section-10-7.42.2.2">Renamed the <code>well-known</code> parameter to <code>dwk</code> (dot well-known).<a href="#section-10-7.42.2.2" class="pilcrow">¶</a>
-</li>
-            <li class="compact normal" id="section-10-7.42.2.3">Added <code>iss</code> and <code>dwk</code> claims to the jwt scheme (SHOULD) for issuer key discovery.<a href="#section-10-7.42.2.3" class="pilcrow">¶</a>
-</li>
-            <li class="compact normal" id="section-10-7.42.2.4">Added an early validation step to jwt verification: format, <code>typ</code>, and <code>exp</code> checks before any network fetch.<a href="#section-10-7.42.2.4" class="pilcrow">¶</a>
-</li>
-            <li class="compact normal" id="section-10-7.42.2.5">Added design rationale for <code>jwks_uri</code> rather than an inline JWKS, and moved the hwk string versus byte sequence note to the rationale appendix.<a href="#section-10-7.42.2.5" class="pilcrow">¶</a>
-</li>
-            <li class="compact normal" id="section-10-7.42.2.6">Reordered the schemes and added acknowledgments.<a href="#section-10-7.42.2.6" class="pilcrow">¶</a>
-</li>
-          </ul>
-</li>
-        <li class="normal" id="section-10-7.43">
-          <p id="section-10-7.43.1">draft-hardt-httpbis-signature-key-02<a href="#section-10-7.43.1" class="pilcrow">¶</a></p>
-<ul class="compact normal">
-<li class="compact normal" id="section-10-7.43.2.1">Changed the <code>x5t</code> parameter to a byte sequence, per reviewer feedback.<a href="#section-10-7.43.2.1" class="pilcrow">¶</a>
-</li>
-            <li class="compact normal" id="section-10-7.43.2.2">Added structured field types to all parameters.<a href="#section-10-7.43.2.2" class="pilcrow">¶</a>
-</li>
-            <li class="compact normal" id="section-10-7.43.2.3">Added a design note on the string versus byte sequence choice for hwk.<a href="#section-10-7.43.2.3" class="pilcrow">¶</a>
-</li>
-          </ul>
-</li>
-        <li class="normal" id="section-10-7.44">
-          <p id="section-10-7.44.1">draft-hardt-httpbis-signature-key-01<a href="#section-10-7.44.1" class="pilcrow">¶</a></p>
-<ul class="compact normal">
-<li class="compact normal" id="section-10-7.44.2.1">Initial public draft, with four schemes: hwk, jwks_uri, x509, and jwt.<a href="#section-10-7.44.2.1" class="pilcrow">¶</a>
-</li>
-          </ul>
-</li>
-      </ul>
-</section>
-</div>
-<div id="acknowledgments">
 <section id="section-11">
-      <h2 id="name-acknowledgments">
-<a href="#section-11" class="section-number selfRef">11. </a><a href="#name-acknowledgments" class="section-name selfRef">Acknowledgments</a>
-      </h2>
-<p id="section-11-1">The author would like to thank Joshua Gay, Ted Hardie, Thibault Meunier, Mikkel Albrechtsen, Yaron Sheffer, and Martin Thomson for their feedback on this specification. Ted Hardie raised the question of client behaviour when <code>WWW-Authenticate</code> and a signature challenge coexist, which <a href="#coexistence-with-www-authenticate" class="auto internal xref">Section 4.7</a> answers. Thibault Meunier's review shaped much of -08: citing the JOSE registry itself rather than <span>[<a href="#RFC7518" class="cite xref">RFC7518</a>]</span>, closing the <code>none</code> case on the response side, scoping the unknown-scheme rejection to the selected member, restoring what <code>keyid</code> means alongside <code>Signature-Key</code>, and untangling the key cache expiry from the assertion cache expiry. Mikkel Albrechtsen raised the question of adding signatures independently of one another. Martin Thomson suggested the guidance of <span>[<a href="#RFC9170" class="cite xref">RFC9170</a>]</span>, which shaped the extensibility design, and this document's repository is built on his i-d-template.<a href="#section-11-1" class="pilcrow">¶</a></p>
-</section>
-</div>
-<section id="section-12">
       <h2 id="name-references">
-<a href="#section-12" class="section-number selfRef">12. </a><a href="#name-references" class="section-name selfRef">References</a>
+<a href="#section-11" class="section-number selfRef">11. </a><a href="#name-references" class="section-name selfRef">References</a>
       </h2>
-<section id="section-12.1">
+<section id="section-11.1">
         <h3 id="name-normative-references">
-<a href="#section-12.1" class="section-number selfRef">12.1. </a><a href="#name-normative-references" class="section-name selfRef">Normative References</a>
+<a href="#section-11.1" class="section-number selfRef">11.1. </a><a href="#name-normative-references" class="section-name selfRef">Normative References</a>
         </h3>
 <dl class="references">
 <dt id="IANA.JOSE.Algorithms">[IANA.JOSE.Algorithms]</dt>
@@ -3902,10 +3602,6 @@ Accept-Signature-Scheme: jwks_uri, jwt
 <dt id="RFC2119">[RFC2119]</dt>
         <dd>
 <span class="refAuthor">Bradner, S.</span>, <span class="refTitle">"Key words for use in RFCs to Indicate Requirement Levels"</span>, <span class="seriesInfo">BCP 14</span>, <span class="seriesInfo">RFC 2119</span>, <span class="seriesInfo">DOI 10.17487/RFC2119</span>, <time datetime="1997-03" class="refDate">March 1997</time>, <span>&lt;<a href="https://www.rfc-editor.org/info/rfc2119">https://www.rfc-editor.org/info/rfc2119</a>&gt;</span>. </dd>
-<dd class="break"></dd>
-<dt id="RFC3553">[RFC3553]</dt>
-        <dd>
-<span class="refAuthor">Mealling, M.</span>, <span class="refAuthor">Masinter, L.</span>, <span class="refAuthor">Hardie, T.</span>, and <span class="refAuthor">G. Klyne</span>, <span class="refTitle">"An IETF URN Sub-namespace for Registered Protocol Parameters"</span>, <span class="seriesInfo">BCP 73</span>, <span class="seriesInfo">RFC 3553</span>, <span class="seriesInfo">DOI 10.17487/RFC3553</span>, <time datetime="2003-06" class="refDate">June 2003</time>, <span>&lt;<a href="https://www.rfc-editor.org/info/rfc3553">https://www.rfc-editor.org/info/rfc3553</a>&gt;</span>. </dd>
 <dd class="break"></dd>
 <dt id="RFC5280">[RFC5280]</dt>
         <dd>
@@ -3969,18 +3665,18 @@ Accept-Signature-Scheme: jwks_uri, jwt
 <dd class="break"></dd>
 </dl>
 </section>
-<section id="section-12.2">
+<section id="section-11.2">
         <h3 id="name-informative-references">
-<a href="#section-12.2" class="section-number selfRef">12.2. </a><a href="#name-informative-references" class="section-name selfRef">Informative References</a>
+<a href="#section-11.2" class="section-number selfRef">11.2. </a><a href="#name-informative-references" class="section-name selfRef">Informative References</a>
         </h3>
 <dl class="references">
+<dt id="AAuth.Protocol">[AAuth.Protocol]</dt>
+        <dd>
+<span class="refAuthor">Hardt, D., Ed.</span>, <span class="refTitle">"AAuth Protocol 1.0"</span>, <span>&lt;<a href="https://openid.net/specs/aauth-protocol-1_0.html">https://openid.net/specs/aauth-protocol-1_0.html</a>&gt;</span>. </dd>
+<dd class="break"></dd>
 <dt id="I-D.hardt-email-verification">[I-D.hardt-email-verification]</dt>
         <dd>
 <span class="refAuthor">Hardt, D.</span> and <span class="refAuthor">S. Goto</span>, <span class="refTitle">"Email Verification Protocol"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-hardt-email-verification-02</span>, <time datetime="2026-08-25" class="refDate">25 August 2026</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-hardt-email-verification-02">https://datatracker.ietf.org/doc/html/draft-hardt-email-verification-02</a>&gt;</span>. </dd>
-<dd class="break"></dd>
-<dt id="I-D.hardt-oauth-aauth-protocol">[I-D.hardt-oauth-aauth-protocol]</dt>
-        <dd>
-<span class="refAuthor">Hardt, D.</span>, <span class="refTitle">"AAuth Protocol"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-hardt-oauth-aauth-protocol-11</span>, <time datetime="2026-09-25" class="refDate">25 September 2026</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-hardt-oauth-aauth-protocol-11">https://datatracker.ietf.org/doc/html/draft-hardt-oauth-aauth-protocol-11</a>&gt;</span>. </dd>
 <dd class="break"></dd>
 <dt id="I-D.richer-oauth-httpsig">[I-D.richer-oauth-httpsig]</dt>
         <dd>
@@ -4241,13 +3937,66 @@ Accept-Signature-Scheme: jwks_uri, jwt
 </div>
 </section>
 </div>
-<div id="authors-addresses">
+<div id="acknowledgments">
 <section id="appendix-B">
+      <h2 id="name-acknowledgments">
+<a href="#appendix-B" class="section-number selfRef">Appendix B. </a><a href="#name-acknowledgments" class="section-name selfRef">Acknowledgments</a>
+      </h2>
+<p id="appendix-B-1">The author would like to thank Joshua Gay, Ted Hardie, Thibault Meunier, Mikkel Albrechtsen, Yaron Sheffer, and Martin Thomson for their feedback on this specification. Ted Hardie raised the question of client behaviour when <code>WWW-Authenticate</code> and a signature challenge coexist, which <a href="#coexistence-with-www-authenticate" class="auto internal xref">Section 4.7</a> answers. Thibault Meunier's review shaped much of -08: citing the JOSE registry itself rather than <span>[<a href="#RFC7518" class="cite xref">RFC7518</a>]</span>, closing the <code>none</code> case on the response side, scoping the unknown-scheme rejection to the selected member, restoring what <code>keyid</code> means alongside <code>Signature-Key</code>, and untangling the key cache expiry from the assertion cache expiry. Mikkel Albrechtsen raised the question of adding signatures independently of one another. Martin Thomson suggested the guidance of <span>[<a href="#RFC9170" class="cite xref">RFC9170</a>]</span>, which shaped the extensibility design, and this document's repository is built on his i-d-template.<a href="#appendix-B-1" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="notices">
+<section id="appendix-C">
+      <h2 id="name-notices">
+<a href="#appendix-C" class="section-number selfRef">Appendix C. </a><a href="#name-notices" class="section-name selfRef">Notices</a>
+      </h2>
+<p id="appendix-C-1">Copyright (c) 2026 The OpenID Foundation.<a href="#appendix-C-1" class="pilcrow">¶</a></p>
+<p id="appendix-C-2">The OpenID Foundation (OIDF) grants to any Contributor, developer, implementer, or other interested party a non-exclusive, royalty free, worldwide copyright license to reproduce, prepare derivative works from, distribute, perform and display, this Implementers Draft, Final Specification, or Final Specification Incorporating Errata Corrections solely for the purposes of (i) developing specifications, and (ii) implementing Implementers Drafts, Final Specifications, and Final Specification Incorporating Errata Corrections based on such documents, provided that attribution be made to the OIDF as the source of the material, but that such attribution does not indicate an endorsement by the OIDF.<a href="#appendix-C-2" class="pilcrow">¶</a></p>
+<p id="appendix-C-3">The technology described in this specification was made available from contributions from various sources, including members of the OpenID Foundation and others. Although the OpenID Foundation has taken steps to help ensure that the technology is available for distribution, it takes no position regarding the validity or scope of any intellectual property or other rights that might be claimed to pertain to the implementation or use of the technology described in this specification or the extent to which any license under such rights might or might not be available; neither does it represent that it has made any independent effort to identify any such rights. The OpenID Foundation and the contributors to this specification make no (and hereby expressly disclaim any) warranties (express, implied, or otherwise), including implied warranties of merchantability, non-infringement, fitness for a particular purpose, or title, related to this specification, and the entire risk as to implementing this specification is assumed by the implementer. The OpenID Intellectual Property Rights policy (found at openid.net) requires contributors to offer a patent promise not to assert certain patent claims against other contributors and against implementers. OpenID invites any interested party to bring to its attention any copyrights, patents, patent applications, or other proprietary rights that may cover technology that may be required to practice this specification.<a href="#appendix-C-3" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="document-history">
+<section id="appendix-D">
+      <h2 id="name-document-history">
+<a href="#appendix-D" class="section-number selfRef">Appendix D. </a><a href="#name-document-history" class="section-name selfRef">Document History</a>
+      </h2>
+<p id="appendix-D-1">[[ To be removed from the final specification ]]<a href="#appendix-D-1" class="pilcrow">¶</a></p>
+<ul class="compact">
+<li class="compact" id="appendix-D-2.1">
+          <p id="appendix-D-2.1.1">-00<a href="#appendix-D-2.1.1" class="pilcrow">¶</a></p>
+<ul class="compact">
+<li class="compact" id="appendix-D-2.1.2.1">Contributed to the OpenID Foundation AAuth Working Group as OpenID Signature Keys 1.0, from draft-hardt-httpbis-signature-key-09. Changes from that draft are listed below.<a href="#appendix-D-2.1.2.1" class="pilcrow">¶</a>
+</li>
+            <li class="compact" id="appendix-D-2.1.2.2">Moved the Signature-Key Scheme and Signature Error Code registries from IANA to the OpenID Foundation (<a href="#oidf-registries" class="auto internal xref">Section 10</a>).<a href="#appendix-D-2.1.2.2" class="pilcrow">¶</a>
+</li>
+            <li class="compact" id="appendix-D-2.1.2.3">Replaced the <code>urn:ietf:params:sig-error:</code> URN with <code>urn:openid:sk:sig-error:</code>, and the <code>urn:jkt:</code> prefix of jkt-jwt identifiers with <code>urn:openid:sk:jkt:</code>.<a href="#appendix-D-2.1.2.3" class="pilcrow">¶</a>
+</li>
+            <li class="compact" id="appendix-D-2.1.2.4">Corrected the HTTP Field Name registrations to the template of <span>[<a href="#RFC9110" class="cite xref">RFC9110</a>]</span>, Section 16.3.1.<a href="#appendix-D-2.1.2.4" class="pilcrow">¶</a>
+</li>
+            <li class="compact" id="appendix-D-2.1.2.5">Wrote out the BCP 14 key words paragraph, which -09 rendered as literal <code>{::boilerplate bcp14-tagged}</code> markup.<a href="#appendix-D-2.1.2.5" class="pilcrow">¶</a>
+</li>
+            <li class="compact" id="appendix-D-2.1.2.6">Corrected the <code>unknown_key</code> registry description, which named only jwks_uri.<a href="#appendix-D-2.1.2.6" class="pilcrow">¶</a>
+</li>
+            <li class="compact" id="appendix-D-2.1.2.7">Made the self-jwt example a valid AAuth Events event token, which the -09 entry claimed but the example was not (issue 49).<a href="#appendix-D-2.1.2.7" class="pilcrow">¶</a>
+</li>
+            <li class="compact" id="appendix-D-2.1.2.8">Stated that the device chooses the jkt-jwt request key algorithm; only the stable key's algorithm depends on the enclave (issue 45).<a href="#appendix-D-2.1.2.8" class="pilcrow">¶</a>
+</li>
+            <li class="compact" id="appendix-D-2.1.2.9">Allowed <code>Signature-Key</code> on a signed response, identifying the responder (<a href="#signed-responses" class="auto internal xref">Section 3.3</a>) (issue 43).<a href="#appendix-D-2.1.2.9" class="pilcrow">¶</a>
+</li>
+            <li class="compact" id="appendix-D-2.1.2.10">Qualified the egress-admission address checks with "where the platform exposes address resolution", and dropped admission of a <code>jwks_uri</code> on another host (issue 51).<a href="#appendix-D-2.1.2.10" class="pilcrow">¶</a>
+</li>
+          </ul>
+</li>
+      </ul>
+</section>
+</div>
+<div id="authors-addresses">
+<section id="appendix-E">
       <h2 id="name-authors-addresses">
 <a href="#name-authors-addresses" class="section-name selfRef">Authors' Addresses</a>
       </h2>
 <address class="vcard">
-        <div dir="auto" class="left"><span class="fn nameRole">Dick Hardt</span></div>
+        <div dir="auto" class="left"><span class="fn nameRole">Dick Hardt (<span class="role">editor</span>)</span></div>
 <div dir="auto" class="left"><span class="org">Hellō</span></div>
 <div class="email">
 <span>Email:</span>
