@@ -1,37 +1,34 @@
-# HTTP Signature-Key Header
+# OpenID Signature Keys 1.0
 
-This is the working area for the individual Internet-Draft, "HTTP Signature-Key Header".
+This repository contains the OpenID Signature Keys 1.0 draft specification.
 
-* [Editor's Copy](https://dickhardt.github.io/signature-key/draft-hardt-httpbis-signature-key.html)
-* [Datatracker Page](https://datatracker.ietf.org/doc/draft-hardt-httpbis-signature-key)
-* [Individual Draft](https://datatracker.ietf.org/doc/html/draft-hardt-httpbis-signature-key)
-* [Compare Editor's Copy to Individual Draft](https://dickhardt.github.io/signature-key/#go.draft-hardt-httpbis-signature-key.diff)
+## Overview
 
-## Abstract
+This specification defines HTTP header fields for use with HTTP Message Signatures (RFC 9421). The Signature-Key request header distributes the public keys used to verify signatures, with several key distribution schemes. The Accept-Signature-Scheme and Accept-Signature-Alg response headers state what a server accepts, the Signature-Error response header reports verification failures, and the Signature-Key-Cache response header lets a caller reference a previously presented assertion.
 
-This document defines five HTTP header fields for use with HTTP Message Signatures as defined in RFC 9421. The Signature-Key request header distributes public keys used to verify signatures, with eight initial key distribution schemes: pseudonymous inline keys (hwk), self-issued key delegation via JWK Thumbprint JWTs (jkt-jwt), identified signers with JWKS URI discovery (jwks_uri), direct JWKS fetch (jwks), JWT-based delegation (jwt), self-issued JWTs (self-jwt), X.509 certificate chains (x509), and references to previously cached assertions (cached). The Accept-Signature-Scheme and Accept-Signature-Alg response headers state the schemes and algorithms a server accepts, so a client can select both before it signs. The Signature-Error response header provides structured error information when signature verification fails, and the Signature-Key-Cache response header issues a cache identifier by which a caller can reference a previously presented assertion instead of resending it. Together, these mechanisms enable flexible trust models ranging from privacy-preserving pseudonymous verification to horizontally-scalable delegated authentication and PKI-based identity chains.
+## Status
+
+This document is being worked on by the OpenID Foundation AAuth Working Group. It was contributed as [draft-hardt-httpbis-signature-key-09](https://datatracker.ietf.org/doc/draft-hardt-httpbis-signature-key/09/).
 
 ## Additional Resources
 
-* [Explainer Document](explainer.md) - Detailed explanation, use cases, and examples
+- [Explainer](explainer.md): use cases and examples
+
+## Builds
+
+You can view the latest editors' draft at [https://openid.github.io/signature-keys/main.html](https://openid.github.io/signature-keys/main.html).
+
+Previews for each branch of this project are automatically built and published at the URL https://openid.github.io/signature-keys/$branchname.html.
+Previews for branches associated with pending Pull Requests are accessible using this pattern.
+
+To build locally, install [mmark](https://github.com/mmarkdown/mmark) and [xml2rfc](https://pypi.org/project/xml2rfc/), then run `make`.
 
 ## Contributing
 
-See the [guidelines for contributions](https://github.com/dickhardt/signature-key/blob/main/CONTRIBUTING.md).
+Please read [CONTRIBUTING.md](CONTRIBUTING.md) to learn how to contribute to this project.
 
-Contributions can be made by creating pull requests.
-The GitHub interface supports creating pull requests using the Edit (✏) button.
+The working group is agent native. See [AI Assistance](CONTRIBUTING.md#ai-assistance) for how AI tools and agents may be used in meetings, on the mailing list, and on GitHub.
 
-## Command Line Usage
+## Contact
 
-Formatted text and HTML versions of the draft can be built using `make`.
-
-```sh
-$ make
-```
-
-Command line usage requires that you have the necessary software installed. See [the instructions](https://github.com/martinthomson/i-d-template/blob/main/doc/SETUP.md).
-
-## Authors
-
-- Dick Hardt (Hellō)
+For further information and to get involved, please visit the [OpenID Foundation AAuth Working Group website](https://openid.net/wg/aauth/) and the [working group repository](https://github.com/openid/aauth).

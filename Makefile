@@ -1,11 +1,20 @@
-LIBDIR := lib
-include $(LIBDIR)/main.mk
+SRC    := openid-signature-keys-1_0.md
+XML    := openid-signature-keys-1_0.xml
+HTML   := openid-signature-keys-1_0.html
 
-$(LIBDIR)/main.mk:
-ifneq (,$(shell grep "path *= *$(LIBDIR)" .gitmodules 2>/dev/null))
-	git submodule sync
-	git submodule update $(CLONE_ARGS) --init
-else
-	git clone -q --depth 10 $(CLONE_ARGS) \
-	    -b main https://github.com/martinthomson/i-d-template $(LIBDIR)
-endif
+.PHONY: all html xml clean
+
+all: html
+
+html: $(HTML)
+
+xml: $(XML)
+
+$(HTML): $(XML)
+	xml2rfc --html $(XML) --out $(HTML)
+
+$(XML): $(SRC)
+	mmark $(SRC) > $(XML)
+
+clean:
+	rm -f $(XML) $(HTML)
