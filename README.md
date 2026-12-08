@@ -10,6 +10,8 @@ This specification defines HTTP header fields for use with HTTP Message Signatur
 
 This document is being worked on by the OpenID Foundation AAuth Working Group. It was contributed as [draft-hardt-httpbis-signature-key-09](https://datatracker.ietf.org/doc/draft-hardt-httpbis-signature-key/09/).
 
+The latest published draft is at [https://openid.net/specs/openid-signature-keys-1_0.html](https://openid.net/specs/openid-signature-keys-1_0.html).
+
 ## Additional Resources
 
 - [Explainer](explainer.md): use cases and examples
