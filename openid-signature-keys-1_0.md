@@ -1,5 +1,5 @@
 %%%
-title = "OpenID Signature Keys 1.0 – draft 00"
+title = "OpenID Signature Keys 1.0 – draft 01"
 abbrev = "openid-signature-keys"
 ipr = "none"
 workgroup = "OpenID AAuth"
@@ -10,7 +10,7 @@ status = "standard"
 name = "Internet-Draft"
 value = "openid-signature-keys-1_0"
 
-date = 2026-12-06T00:00:00Z
+date = 2026-12-11T00:00:00Z
 
 [[author]]
 initials = "D."
@@ -1365,6 +1365,14 @@ This document registers the following header fields in the "Hypertext Transfer P
 | Accept-Signature-Scheme | permanent | List | [this document] |
 | Accept-Signature-Alg | permanent | List | [this document] |
 
+## JWT Claims Registration {#jwt-claims-registration}
+
+This document registers the following claim in the IANA "JSON Web Token Claims" registry established by [@!RFC7519]:
+
+| Claim Name | Claim Description | Change Controller | Reference |
+|---|---|---|---|
+| `dwk` | Well-known metadata document name, under `/.well-known/`, from which the issuer's `jwks_uri` is discovered | OpenID Foundation AAuth Working Group - openid-specs-aauth@lists.openid.net | This document, (#jwt-confirmation-key-jwt), (#self-issued-jwt-self-jwt) |
+
 # OpenID Foundation Registries {#oidf-registries}
 
 This document establishes two registries maintained by the OpenID Foundation: the Signature-Key Scheme registry and the Signature Error Code registry.
@@ -1616,6 +1624,9 @@ The technology described in this specification was made available from contribut
 # Document History
 
 [[ To be removed from the final specification ]]
+
+- -01
+  - Registered the `dwk` JWT claim ((#jwt-claims-registration)), which this document defines. AAuth Protocol 1.0 – draft 00 registered it (issue 54).
 
 - -00
   - Contributed to the OpenID Foundation AAuth Working Group as OpenID Signature Keys 1.0, from draft-hardt-httpbis-signature-key-09. Changes from that draft are listed below.
