@@ -10,7 +10,7 @@ status = "standard"
 name = "Internet-Draft"
 value = "openid-signature-keys-1_0"
 
-date = 2026-12-11T00:00:00Z
+date = 2026-12-12T00:00:00Z
 
 [[author]]
 initials = "D."
