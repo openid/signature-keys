@@ -2,7 +2,7 @@
 title = "OpenID Signature Keys 1.0 – draft 01"
 abbrev = "openid-signature-keys"
 ipr = "none"
-workgroup = "OpenID AAuth"
+workgroup = "AAuth"
 keyword = ["http", "signature", "key", "jwk", "jwt"]
 
 [seriesInfo]
@@ -1628,6 +1628,7 @@ The technology described in this specification was made available from contribut
 - -01
   - Registered the `dwk` JWT claim ((#jwt-claims-registration)), which this document defines. AAuth Protocol 1.0 – draft 00 registered it (issue 54).
   - Cited AAuth Protocol 1.0 at openid.net; -00 cited the editor's copy.
+  - Set the workgroup to "AAuth"; -00 had "OpenID AAuth".
 
 - -00
   - Contributed to the OpenID Foundation AAuth Working Group as OpenID Signature Keys 1.0, from draft-hardt-httpbis-signature-key-09. Changes from that draft are listed below.
