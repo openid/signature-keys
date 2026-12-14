@@ -40,6 +40,48 @@ organization = "Cloudflare"
   </front>
 </reference>
 
+<reference anchor="FIPS204" target="https://csrc.nist.gov/pubs/fips/204/final">
+  <front>
+    <title>Module-Lattice-Based Digital Signature Standard</title>
+    <author>
+      <organization>National Institute of Standards and Technology</organization>
+    </author>
+    <date year="2024" month="August"/>
+  </front>
+  <seriesInfo name="FIPS" value="204"/>
+</reference>
+
+<reference anchor="OpenID.Core" target="https://openid.net/specs/openid-connect-core-1_0.html">
+  <front>
+    <title>OpenID Connect Core 1.0</title>
+    <author initials="N." surname="Sakimura" fullname="Nat Sakimura">
+      <organization>NRI</organization>
+    </author>
+    <author initials="J." surname="Bradley" fullname="John Bradley">
+      <organization>Ping Identity</organization>
+    </author>
+    <author initials="M." surname="Jones" fullname="Michael B. Jones">
+      <organization>Microsoft</organization>
+    </author>
+    <author initials="B." surname="de Medeiros" fullname="Breno de Medeiros">
+      <organization>Google</organization>
+    </author>
+    <author initials="C." surname="Mortimore" fullname="Chuck Mortimore">
+      <organization>Salesforce</organization>
+    </author>
+    <date year="2014" month="November"/>
+  </front>
+</reference>
+
+<reference anchor="AISEC.PQC" target="https://www.aisec.fraunhofer.de/en/spotlights/Competence-Center-PQC/developments-in-pqc.html">
+  <front>
+    <title>Developments in Post-Quantum Cryptography</title>
+    <author>
+      <organization>Fraunhofer AISEC</organization>
+    </author>
+  </front>
+</reference>
+
 <reference anchor="x402" target="https://docs.x402.org">
   <front>
     <title>x402: HTTP 402 Payment Protocol</title>
@@ -238,7 +280,7 @@ This document raises that RECOMMENDED to a requirement, and does so uniformly ra
 
 For OKP and EC keys, `kty` and `crv` do determine the algorithm between them, and so are an instance of the "other mechanism" [@!RFC9864] permits. No registered JOSE signing algorithm pairs the `Ed25519` curve with anything but `Ed25519`, or `P-256` with anything but `ES256`. They do not determine it for an RSA key, which has no `crv` and whose padding scheme and hash are both free, nor for the `AKP` key type of [@!RFC9964], which covers several ML-DSA parameter sets. Requiring `alg` of every conveyed key, including those it would be possible to derive, is a deliberate choice; (#why-alg-is-required) gives the reasons. [@?I-D.richer-oauth-httpsig] arrives at the same requirement independently for the keys it binds as JWKs.
 
-A verifier MUST reject a key whose `alg` names an algorithm it does not support, reporting `unsupported_algorithm` ((#unsupported_algorithm)). `Accept-Signature-Alg` ((#accept-signature-alg)) states exactly that set — the algorithms the verifier accepts, neither a subset nor a superset — so a client that selects an algorithm from that list, and presents a key carrying it, is assured of clearing this check.
+A verifier MUST reject a key whose `alg` names an algorithm it does not support, reporting `unsupported_algorithm` ((#unsupported_algorithm)). On a response to a signed request, `Accept-Signature-Alg` ((#accept-signature-alg)) states exactly that set for the scheme the request used — the algorithms the verifier accepts, neither a subset nor a superset — so a client that selects an algorithm from that list, and presents a key carrying it under that scheme, is assured of clearing this check. Which algorithms a verifier accepts, and for which keys, is set by (#algorithm-requirements).
 
 Where the `alg` member comes from depends on the scheme. The hwk scheme carries it as a header parameter, the key itself being in the header. The jwt and jkt-jwt schemes carry it inside `cnf.jwk`, in an assertion the issuer mints. The jwks_uri, jwks, and self-jwt schemes carry no algorithm in the Signature-Key header at all: that header conveys `id`, `kid`, and `dwk`, which identify a key rather than describe it, so the `alg` member of the resolved JWKS entry is the only channel. A deployment adopting one of those schemes MUST publish a key that carries `alg`. Pointing at an existing key that omits it does not satisfy this document, even though such a key is valid under [@!RFC7517], where `alg` is OPTIONAL. Only the key the `kid` selects is subject to this requirement; other members of the same JWKS are never resolved, so an existing metadata document can be reused by adding a conforming key to it.
 
@@ -778,6 +820,83 @@ A request using the cached scheme MUST carry the per-request HTTP Message Signat
 
 A caller MUST NOT present a cache identifier unless a verifier has issued one for that assertion via Signature-Key-Cache ((#signature-key-cache-response-header)). A verifier that does not implement assertion caching treats cached as an unimplemented scheme and returns `unsupported_scheme` ((#unsupported-scheme)); the caller then retries with the full assertion.
 
+# Algorithm Requirements {#algorithm-requirements}
+
+This section states which algorithms a verifier implements, which algorithms a signer may use for which keys, and how both change over time. It applies to every signature a verifier checks under this document: the HTTP Message Signature, and the signature on any assertion a scheme conveys, such as the JWT of the jwt, jkt-jwt, and self-jwt schemes. (#algorithm-determination) governs how the algorithm of a given key is identified; this section governs which algorithms are acceptable.
+
+A protocol that uses this document applies these requirements by reference. It MAY narrow them, for example by naming the algorithm one of its parties uses, and MUST NOT relax them. A protocol that says which of its keys are persistent and which are disposable ((#key-types)) is applying this section, not restating it.
+
+## Eligible Algorithms {#eligible-algorithms}
+
+A signer MAY use any algorithm from the IANA "JSON Web Signature and Encryption Algorithms" registry [@!IANA.JOSE.Algorithms] that the verifier accepts ((#accept-signature-alg)) and that:
+
+- is an asymmetric digital signature algorithm ((#symmetric-algorithms));
+- is fully specified ((#algorithm-determination));
+- is not marked `Prohibited`, and is not marked `Deprecated` except as (#algorithm-lifecycle) allows; and
+- is used with a key of at least the minimum size: an RSA key MUST have a modulus of at least 2048 bits, which [@!RFC7518], Sections 3.3 and 3.5 already require of the `RS` and `PS` algorithms. A verifier MUST reject an RSA key with a smaller modulus, reporting `invalid_key`.
+
+The registered algorithms that meet these conditions are:
+
+| Type | Algorithms | Reference |
+|---|---|---|
+| Classical | `RS256`, `RS384`, `RS512` | [@!RFC7518], Section 3.3 |
+| Classical | `PS256`, `PS384`, `PS512` | [@!RFC7518], Section 3.5 |
+| Classical | `ES256`, `ES384`, `ES512` | [@!RFC7518], Section 3.4 |
+| Classical | `ES256K` | [@?RFC8812] |
+| Classical | `Ed25519`, `Ed448` | [@!RFC9864] |
+| Post-quantum | `ML-DSA-44`, `ML-DSA-65`, `ML-DSA-87` | [@!RFC9964] |
+Table: Eligible algorithms
+
+An algorithm registered later that meets the conditions is eligible on registration, with no revision of this document. Which eligible algorithm a signer uses depends on the rules for its key type ((#key-types)), what the verifier accepts, what its key storage supports, the header limits of the path ((#pqc-sizes)), and its own policy.
+
+## Mandatory-to-Implement Algorithms {#mti-algorithms}
+
+A verifier MUST implement verification of signatures made with `RS256` ([@!RFC7518], Section 3.3) and with `ML-DSA-65` ([@!RFC9964]).
+
+These are requirements on verifiers only. This document defines no mandatory-to-implement signing algorithm. The MTI set is a floor for interoperability, not the set of algorithms in use: it ensures that a signer with an `ML-DSA-65` key or an `RS256` key can be verified by any conforming verifier, one post-quantum and one classical. Every other eligible algorithm ((#eligible-algorithms)) remains available to any verifier that accepts it and any signer that holds it. (#why-mti-algorithms) gives the reasons for these two.
+
+Implementing an algorithm is not the same as accepting it for every key. A verifier's policy MAY decline an algorithm it implements in a given context, such as `RS256` for a persistent key, and states what it does accept in `Accept-Signature-Alg`.
+
+> **Editor's Note:** FN-DSA ([@?I-D.ietf-cose-falcon]) has smaller keys and signatures than ML-DSA, and would make a post-quantum disposable key fit within common header limits ((#pqc-sizes)). FIPS 206, which standardizes it, is not yet published, and FN-DSA has no entry in the JOSE registry. The intent is to add `FN-DSA-512` and `FN-DSA-1024` to the MTI set once both exist.
+
+## Persistent and Disposable Keys {#key-types}
+
+This document distinguishes two types of signing key by whether the key is used again. The two face different threats from a quantum adversary ((#layered-cryptographic-agility)).
+
+A **disposable key** is a key generated for one binding or one use and not used again once that binding or use ends. A binding is the period during which a verifier accepts the key on the strength of one assertion or one exchange: for the confirmation key of a jwt or jkt-jwt assertion, until that assertion's `exp`; for an hwk key, the exchange it was generated for. A key is disposable only if the signer:
+
+- generates it for that binding, and does not bind it in any other assertion or present it in any other exchange, with any verifier;
+- does not use it after the binding ends; and
+- ends the binding no later than 24 hours after generating the key.
+
+A **persistent key** is any signing key that is not disposable. Two kinds are common:
+
+- A published key, which a verifier obtains by reference: a key resolved under the jwks_uri, jwks, self-jwt, or x509 scheme, or the key that signs a jwt assertion. A published key is reused by design.
+- An identifier key, whose reuse is what lets a verifier tie a request to earlier activity: the enclave key of the jkt-jwt scheme ((#jkt-jwt-scheme)), or an hwk key presented repeatedly to build a per-key reputation.
+
+The type follows from how a key is used, not from the scheme that conveys it. An hwk key generated for a single exchange, as Email Verification [@?I-D.hardt-email-verification] uses one, is disposable; an hwk key presented across many requests is persistent. A confirmation key bound into each of a series of assertions is persistent however short each assertion's lifetime, because verifiers keep accepting the same key for as long as the series continues.
+
+The algorithm requirements differ by type:
+
+- A persistent key SHOULD use an eligible post-quantum algorithm ((#eligible-algorithms)), such as `ML-DSA-65`.
+- A disposable key MAY use any eligible algorithm the verifier accepts, classical or post-quantum, subject to (#algorithm-lifecycle).
+
+A verifier cannot always tell a disposable key from a persistent one by inspecting a single request. A verifier that accepts a classical algorithm only for disposable keys SHOULD reject such a key where it can see that the key is not disposable: a confirmation key in an assertion whose `exp` is more than 24 hours after its `iat`, or one it has already seen bound in a different assertion. The party best placed to detect reuse is the one that issues the assertions, since every binding passes through it. A protocol that relies on disposable keys says which party checks for reuse and for how long that party remembers the keys it has seen.
+
+> **Editor's Note:** Three points here are open. First, whether a post-quantum algorithm for persistent keys is RECOMMENDED, as above, or REQUIRED, with or without a transition period. A REQUIRED rule would also cover the keys that sign responses, and a post-quantum signature in a response header exceeds the default buffers of some reverse proxies ((#response-sizes)). Second, the 24-hour ceiling on a disposable key's binding. Third, how a verifier establishes that a key is disposable beyond the checks above.
+
+## Algorithm Lifecycle {#algorithm-lifecycle}
+
+This document keeps no list of its own of deprecated or prohibited algorithms. It follows the "JOSE Implementation Requirements" value of each algorithm in the IANA "JSON Web Signature and Encryption Algorithms" registry [@!IANA.JOSE.Algorithms] ([@!RFC7518], Section 7.1.1):
+
+- An algorithm marked `Prohibited` MUST NOT be used to sign, and a verifier MUST NOT accept it ((#algorithm-determination)).
+- An MTI algorithm ((#mti-algorithms)) that the registry marks `Deprecated` ceases to be mandatory to implement under this document when the registry changes, without a revision of this document.
+- A verifier SHOULD NOT accept an algorithm marked `Deprecated` for a persistent key. It MAY continue to accept one for a disposable key where the reason for the deprecation does not apply to a key exposed for a single binding, such as an expectation that a quantum adversary will recover keys within years rather than hours. It MUST NOT accept one for any key where the reason is a weakness that short exposure does not avoid, such as a forgery that needs no key recovery. The registry does not record the reason; the document that made the change does.
+
+Local policy MAY be stricter than the registry in every case.
+
+> **Editor's Note:** The treatment of a deprecated algorithm for disposable keys is a proposal. It depends on future registry changes stating why an algorithm was deprecated.
+
 # Accept-Signature-Scheme and Accept-Signature-Alg Response Headers {#accept-signature-scheme-and-accept-signature-alg-response-headers}
 
 [@!RFC9421] Section 5 defines the `Accept-Signature` response header for requesting HTTP Message Signatures. Its signature metadata parameters are Item parameters, whose values are bare Items ([@!RFC9651], Section 3.1.2) and cannot be lists. A server therefore cannot use `Accept-Signature` to state that it accepts any of several Signature-Key schemes, nor any of several algorithms: its `alg` parameter names one algorithm.
@@ -810,7 +929,27 @@ Accept-Signature-Alg: Ed25519, ES256
 
 Each Token is the registered identifier verbatim, including its case: `ES256`, not `es256`. Structured Field parsing preserves the case of a Token ([@!RFC9651], Section 4.2.6), and the comparison a client performs is against the `alg` member of a JWK, a case-sensitive JSON string. A case-folded token names no registered algorithm and matches no key.
 
-Order, unknown-token handling, and the no-recognized-value case are as for `Accept-Signature-Scheme`.
+Unknown-token handling and the no-recognized-value case are as for `Accept-Signature-Scheme`. Order is the server's preference, as for `Accept-Signature-Scheme`, but the client's latitude differs. A client SHOULD use the first listed algorithm it can satisfy, and MAY use another listed algorithm where the keys it holds, its key storage, the header limits of the request path ((#pqc-sizes)), or its security policy call for one. The privacy reason that leaves the choice of scheme to the client does not arise, since the algorithm does not decide whether the signer is identified. A protocol that publishes a verifier's accepted algorithms in metadata SHOULD give that list the same ordering meaning. This document sets no preference between the MTI algorithms ((#mti-algorithms)); each deployment orders its own list.
+
+`Accept-Signature-Alg` names algorithms for the key that produces the HTTP Message Signature: the key the scheme resolves to, which under the jwt and jkt-jwt schemes is the confirmation key in `cnf.jwk`. It does not name algorithms for the key that signs an assertion. The verifier accepts those under its policy and (#algorithm-requirements), and the client presenting the assertion usually did not choose them.
+
+The algorithms a server accepts can depend on the scheme. A server that accepts a classical algorithm only for disposable keys ((#key-types)) might accept `RS256` for the confirmation key of a jwt assertion, but only `ML-DSA-65` for a key resolved through jwks_uri. On a response to a signed request, `Accept-Signature-Alg` states the algorithms the server accepts under the scheme that request used. On a response to a request the client did not sign, such as a challenge, it states the algorithms accepted under any scheme in `Accept-Signature-Scheme`, and a client whose choice the server then declines receives `unsupported_algorithm` with the list for the scheme it used:
+
+```http
+HTTP/1.1 401 Unauthorized
+Accept-Signature-Scheme: jwt, jwks_uri
+Accept-Signature-Alg: ML-DSA-65, RS256
+```
+
+A client that then signs with an `RS256` key under jwks_uri receives:
+
+```http
+HTTP/1.1 401 Unauthorized
+Signature-Error: error=unsupported_algorithm
+Accept-Signature-Alg: ML-DSA-65
+```
+
+> **Editor's Note:** On a challenge, a client cannot learn which algorithms go with which scheme without being declined once. Whether to add a way to state that, such as a parameter on each `Accept-Signature-Scheme` member, is open.
 
 Because a fully-specified algorithm identifier determines the key type and curve ((#algorithm-determination)), this list also tells the client which keys are usable, and so which key to generate or select when it holds more than one.
 
@@ -820,7 +959,7 @@ Because a fully-specified algorithm identifier determines the key type and curve
 
 `Accept-Signature` continues to carry what is to be signed: the covered components, and the per-label parameters of [@!RFC9421] Section 5.1. The two headers defined here carry what the server will accept in the `Signature-Key` header and in the signature itself. They are independent fields; a response MAY include any combination.
 
-Neither header is keyed by signature label. Both state a server-wide capability, which does not vary per signature. A deployment that genuinely requires different schemes for different labels in one multi-signature message is outside what these headers express, and states the requirement in its own protocol.
+Neither header is keyed by signature label. What they state does not vary per signature, though `Accept-Signature-Alg` can vary by scheme ((#accept-signature-alg)). A deployment that genuinely requires different schemes for different labels in one multi-signature message is outside what these headers express, and states the requirement in its own protocol.
 
 `Accept-Signature` also defines a `keyid` parameter ([@!RFC9421], Section 5.1), which asks the signer to use key material the two parties already hold. Where the client is to identify its key through `Signature-Key`, `keyid` has nothing left to name: a server SHOULD NOT send it, and a client MAY ignore it. If a signer includes `keyid` in `Signature-Input` for a label it also lists in `Signature-Key`, the two MUST identify the same key, and a verifier verifying that label MUST take the key from `Signature-Key`.
 
@@ -983,7 +1122,7 @@ Servers SHOULD use Problem Details [@!RFC9457] (`application/problem+json`) for 
   "type": "urn:openid:sk:sig-error:unsupported_algorithm",
   "title": "Unsupported signature algorithm",
   "status": 400,
-  "detail": "The server does not support RS256"
+  "detail": "The server does not accept RS256 for this key"
 }
 ```
 
@@ -1195,6 +1334,60 @@ Implementation of assertion caching is OPTIONAL. The degradation behavior in thi
 
 A verifier that does not implement assertion caching MUST NOT emit `Signature-Key-Cache`, and MUST reject a request using the cached scheme with `unsupported_scheme` ((#unsupported-scheme)). A caller MUST NOT present the cached scheme unless a verifier has issued a cache identifier for that assertion. A verifier that implements caching MUST implement the `cache_miss` path ((#cache_miss)). These rules allow a caching caller and a non-caching verifier, and the reverse, to interoperate without prior negotiation: a caller always falls back to presenting the assertion in full.
 
+# Key, Signature, and Header Sizes {#pqc-sizes}
+
+Post-quantum keys and signatures are much larger than classical ones. The cost that matters is size rather than time: `ML-DSA-65` verification takes about 67 µs, against 9 µs for `RS256` and 32 µs for `Ed25519` ((#why-mti-algorithms)). Every scheme carries the HTTP Message Signature in a header, and most carry a key or an assertion there too, so what a deployment plans for is header bytes.
+
+| Algorithm | Public key | Signature |
+|---|--:|--:|
+| `Ed25519` | 32 B | 64 B |
+| `ES256` | 64 B | 64 B |
+| `RS256` (2048-bit) | 259 B | 256 B |
+| `ML-DSA-44` | 1,312 B | 2,420 B |
+| `ML-DSA-65` | 1,952 B | 3,309 B |
+| `ML-DSA-87` | 2,592 B | 4,627 B |
+Table: Raw key and signature sizes. An RSA public key counts `n` and `e`.
+
+Encoding adds to these. A public key in a JWK is base64url-encoded. A JWK inside a JWT payload, such as `cnf.jwk`, is encoded a second time with the payload, so the key's bytes grow by about 16/9 before any JSON structure. An assertion's signature is base64url-encoded once, and the HTTP Message Signature is base64-encoded once as a Byte Sequence ([@!RFC9651], Section 3.3.5); each grows by about 4/3. A confirmation key is paid for twice: once as the public key in the assertion, and once as the request signature.
+
+## Request Sizes {#request-sizes}
+
+Under the jwt scheme, `Signature-Key` carries the assertion, the assertion carries the issuer's signature and the confirmation key, and `Signature` carries the request signature made with the confirmation key. The issuer key and the confirmation key need not use the same algorithm. The table below gives measured sizes for an assertion carrying the claims of an AAuth agent token [@?AAuth.Protocol]. Each field counts its name and value; the total adds `Signature-Input` and a line ending per field.
+
+| Issuer key | Confirmation key | `Signature-Key` | `Signature` | All three fields |
+|---|---|--:|--:|--:|
+| `ML-DSA-65` | `ML-DSA-65` | 8,335 B | 4,429 B | 12,858 B |
+| `ML-DSA-65` | `ML-DSA-44` | 7,198 B | 3,245 B | 10,537 B |
+| `ML-DSA-65` | `RS256` | 5,327 B | 361 B | 5,782 B |
+| `ML-DSA-65` | `Ed25519` | 4,938 B | 105 B | 5,137 B |
+| `RS256` | `ML-DSA-65` | 4,260 B | 4,429 B | 8,783 B |
+| `RS256` | `RS256` | 1,252 B | 361 B | 1,707 B |
+Table: Signature fields of a jwt-scheme request
+
+Default request header limits fall into three groups: about 8 KB per field, as in nginx (`large_client_header_buffers`) and Apache httpd (`LimitRequestFieldSize`); about 8 KB for the whole header section, as in Apache Tomcat and Jetty; and 15 KB or more for the whole section, as in HAProxy, Node.js, and most load balancers and CDNs. An `ML-DSA-65` confirmation key exceeds the limits of the first two groups. An `RS256` confirmation key under an `ML-DSA-65` issuer key fits all three. Every other header in the request, including cookies and `Authorization`, shares the same budget.
+
+Three things reduce request size. A discovery scheme (jwks_uri or jwks) conveys a reference rather than a key; deployments conveying large keys SHOULD prefer one, and MAY keep an inline scheme where they control the whole request path and have confirmed the headers fit. A classical algorithm for a disposable confirmation key ((#key-types)) keeps the key and the request signature small while the issuer's persistent key is post-quantum. Assertion caching ((#cached-scheme)) keeps an assertion off the wire after the first request. None of the three shrinks the HTTP Message Signature of a post-quantum key, which is carried in a header under every scheme.
+
+## Oversized Requests {#oversized-requests}
+
+This document defines no header field and no error code for header size. Existing HTTP mechanisms apply:
+
+- A server whose limit a request's header section exceeds SHOULD respond with 431 (Request Header Fields Too Large) ([@!RFC6585], Section 5).
+- A signer that receives 431 MAY retry with a smaller algorithm the verifier accepts, or under a scheme that conveys a reference rather than a key. A different key may need a new assertion binding it, and the retried request carries a new signature.
+- A 431 response does not relax (#algorithm-requirements). A signer MUST NOT respond to one by using a classical algorithm for a persistent key.
+- An intermediary can reject an oversized request before it reaches the verifier, with 400 rather than 431 or by closing the connection, and without `Signature-Error` or `Accept-Signature-Alg`.
+- `SETTINGS_MAX_HEADER_LIST_SIZE` in HTTP/2 ([@!RFC9113], Section 6.5.2) and `SETTINGS_MAX_FIELD_SECTION_SIZE` in HTTP/3 ([@!RFC9114], Section 4.2.2) state what the next hop accepts. They say nothing about the servers behind it.
+
+> **Editor's Note:** Whether a signer may treat a 400 without `Signature-Error` as a possible size failure, and retry smaller as it may on 431, is open.
+
+## Response Sizes {#response-sizes}
+
+A signed response ((#signed-responses)) carries the responder's signature, and a protocol may also carry a token or a challenge in a response header. The responder's key is usually persistent ((#key-types)), so a disposable key does not help here. An `ML-DSA-65` signature makes a `Signature` field of about 4.4 KB.
+
+Response headers pass through limits of their own, and some are lower than the request limits above. nginx acting as a reverse proxy reads the upstream's status line and header section into one buffer, `proxy_buffer_size`, which defaults to one memory page: 4 KiB on most x86_64 hosts. A response whose header section exceeds it fails with 502, and products built on nginx inherit the default. An HTTP client built on Netty, including reactor-netty, accepts 8 KiB of response headers in total by default. Most other proxies, load balancers, CDNs, and HTTP clients accept 15 KB or more.
+
+A server that signs responses with a post-quantum algorithm SHOULD confirm that the proxies in front of it accept the result. In nginx, `proxy_buffer_size 8k` fits one post-quantum signature with ordinary headers. A response that also carries another field of similar size needs 16k; on a host with 4 KiB pages nginx then refuses to start unless `proxy_busy_buffers_size` is reduced to 28k or less, or `proxy_buffers` is enlarged.
+
 # Security Considerations
 
 ## Key Validation
@@ -1277,6 +1470,8 @@ Verifiers MUST:
 
 - Reject an `alg` naming an algorithm the verifier does not support, or that its policy declines, reporting `unsupported_algorithm` ((#unsupported_algorithm)) and stating what it does accept in `Accept-Signature-Alg` ((#accept-signature-alg))
 
+- Reject an RSA key whose modulus is shorter than 2048 bits ((#eligible-algorithms))
+
 ## Symmetric Algorithms {#symmetric-algorithms}
 
 Every scheme in this document distributes a public key or a reference to one, and every verification it describes is a public-key operation. A symmetric algorithm has no public key: verifying a MAC requires the same secret used to produce it. Distributing that secret in a request header would hand the verifying party the ability to forge the signature it is checking, and any intermediary that saw the header the same ability. The proof of possession this document relies on would then prove nothing, since possession would no longer be exclusive to the signer.
@@ -1296,10 +1491,6 @@ A cache identifier is a stable reference to one assertion and is therefore a cor
 Assertion caching lets a caller create verifier-side state at will. Nothing bounds how many distinct assertions it presents with `cache`, and a self-issued scheme such as jkt-jwt can mint a fresh `jti`, and so a fresh cache entry, on every request. The cache limits required by (#caching-and-performance) apply to assertion caching, and a verifier SHOULD bound entries per confirmation key rather than only in aggregate, so that one caller cannot evict every other caller's entries. A verifier is never obliged to issue a cache identifier: `cache` is a request, not an instruction.
 
 A self-contained cache identifier carries verifier state to itself across a fleet. Such an identifier MUST be integrity-protected and encrypted under keys known only to the verifier fleet, so that it cannot be forged or read by any other party, and one that fails integrity or decryption MUST be treated as a cache miss ((#cache_miss)).
-
-## Post-Quantum Key and Signature Sizes {#pqc-sizes}
-
-Post-quantum keys and signatures are substantially larger than classical ones. ML-DSA public keys are 1312, 1952, and 2592 octets for the three parameter sets, and signatures are larger still, and other post-quantum schemes are larger again. The cost that matters here is size rather than verification time: ML-DSA verification is comparable to Ed25519, so what a deployment must plan for is bytes on the wire. Two consequences follow. First, an inline key conveyed with the hwk scheme, together with the signature, can approach or exceed HTTP header size limits imposed by servers, proxies, and intermediaries. Deployments conveying large keys SHOULD prefer a discovery scheme (jwks_uri or jwks), which conveys a reference rather than the key itself, so that the key material does not traverse a header. A deployment MAY keep an inline scheme where it controls the whole request path and has confirmed the headers fit, trading the discovery fetch for header size. Second, the HTTP Message Signature itself is carried in a header regardless of scheme and is large for post-quantum algorithms; discovery does not mitigate this, and operators should size header buffers to accommodate post-quantum signatures where such algorithms are in use.
 
 ## Signature-Key Integrity
 
@@ -1541,13 +1732,35 @@ Adding header fields here does not contradict the argument against per-scheme ke
 
 ## Layered Cryptographic Agility
 
-Post-quantum protection is applied to artifacts whose authenticity must survive into the quantum era: durable, consequential, or retained assertions. The per-request HTTP Message Signature is ephemeral, replay-bounded proof of possession that no verifier accepts outside its short window; it MAY continue to use a classical algorithm such as Ed25519 in a post-quantum deployment. Ed25519 is not itself post-quantum, and the claim here concerns the threat model for short-lived authentication signatures rather than the algorithm's quantum resistance. Caching ((#signature-key-cache-response-header)) makes the post-quantum assertion, whose signature is large ((#pqc-sizes)), affordable to reference on each request without retransmitting it.
+Post-quantum protection is applied to artifacts whose authenticity must survive into the quantum era: durable, consequential, or retained assertions. The per-request HTTP Message Signature is replay-bounded proof of possession that no verifier accepts outside its short window. Made with a disposable key ((#key-types)), it MAY continue to use a classical algorithm such as `RS256` in a post-quantum deployment. `RS256` is not itself post-quantum, and the claim here concerns the threat model for a key used for one binding rather than the algorithm's quantum resistance. Caching ((#signature-key-cache-response-header)) makes the post-quantum assertion, whose signature is large ((#pqc-sizes)), affordable to reference on each request without retransmitting it.
 
-What makes the classical hot path acceptable is the lifetime of the key, not the lifetime of the assertion carrying it. A confirmation key's public value travels in the assertion and can be collected by any observer today, so the exposure is bounded by how long a verifier will still accept that key, not by how long ago it was seen. A classical key is safe against an attacker who later recovers private keys from harvested public keys for as long as it is replaced — a freshly generated key bound in a newly issued assertion — faster than that recovery is possible. Expiring the assertion does not achieve this on its own: a signer that rebinds one long-lived key into each successive assertion leaves that key acceptable for as long as it keeps doing so, whatever `exp` any individual assertion carries. The jkt-jwt scheme ((#jkt-jwt-scheme)) has the intended shape by construction, the stable enclave key establishing identity while the request key in `cnf` is generated per delegation. A deployment that instead reuses a confirmation key across assertions gains nothing from short assertion lifetimes, and should choose that key's algorithm against its true acceptance window.
+What makes the classical hot path acceptable is the lifetime of the key, not the lifetime of the assertion carrying it. A confirmation key's public value travels in the assertion and can be collected by any observer today, so the exposure is bounded by how long a verifier will still accept that key, not by how long ago it was seen. A classical key is safe against an attacker who later recovers private keys from harvested public keys for as long as it is replaced — a freshly generated key bound in a newly issued assertion — faster than that recovery is possible. Expiring the assertion does not achieve this on its own: a signer that rebinds one long-lived key into each successive assertion leaves that key acceptable for as long as it keeps doing so, whatever `exp` any individual assertion carries. The jkt-jwt scheme ((#jkt-jwt-scheme)) has the intended shape by construction, the stable enclave key establishing identity while the request key in `cnf` is generated per delegation. A confirmation key reused across assertions is a persistent key ((#key-types)). It gains nothing from short assertion lifetimes, and its algorithm is chosen against its true acceptance window.
 
 The saving is on both sides, though for a different reason on each. The jkt-jwt scheme exists because signing in a secure enclave is slow, so the enclave key signs once and delegates to a fast ephemeral key: the signer's per-request cost is time. The verifier's is size. Post-quantum verification is not the expensive part — ML-DSA verification is comparable to Ed25519 — and the burden is the assertion ((#pqc-sizes)) that would otherwise be retransmitted and reparsed on every request. A verifier that caches the delegation resolves it once, fetching, parsing, computing the thumbprint, and verifying the signature, and references the result thereafter, while the caller stops paying the assertion's bytes on each request. Delegation on the signer's side and caching on the verifier's answer the same shape of problem from opposite ends.
 
 Long-term non-repudiation is out of scope for this layer and is provided above it. The per-request signature is not the durable evidentiary record. Where long-term, tamper-evident proof of what an agent did is required, it is provided by a transparency ledger that records actions and is itself protected for the long term, not by retaining and later trusting individual per-request signatures. Because durable evidence lives in the ledger, the per-request signature has no long-term evidentiary value to protect, and the classical hot path needs no post-quantum sealing at this layer. The ledger, being the durable artifact, is where post-quantum protection is applied for audit. The ledger itself is outside the scope of this document.
+
+## Why RS256 and ML-DSA-65 Are Mandatory to Implement {#why-mti-algorithms}
+
+A verifier needs one post-quantum and one classical algorithm in common with every signer. They serve different keys. A persistent key has to withstand a quantum adversary. A disposable key travels on every request, so it is chosen on size ((#key-types), (#pqc-sizes)).
+
+**`ML-DSA-65` for the post-quantum algorithm.**
+
+- It is standardized ([@?FIPS204]) and registered for JOSE ([@!RFC9964]). FN-DSA is neither yet.
+- [@?FIPS204] places `ML-DSA-65` in NIST security category 3 and `ML-DSA-44` in category 2. Lattice cryptanalysis is younger than RSA and elliptic-curve cryptanalysis, and an improved attack reaches category 2 first.
+- The UK NCSC recommends `ML-DSA-65`, and Germany's BSI lists `ML-DSA-65` and `ML-DSA-87` [@?AISEC.PQC]. A deployment limited to `ML-DSA-44` is outside both.
+- Hardware that has added ML-DSA does not always offer `ML-DSA-44`. Apple's Secure Enclave holds `ML-DSA-65` and `ML-DSA-87` keys only.
+- `ML-DSA-44` would save about 1.2 KB in an assertion after encoding. That does not outweigh the points above.
+
+**`RS256` for the classical algorithm.**
+
+- OpenID Connect requires every OpenID Provider to support `RS256` ([@?OpenID.Core], Section 15.1). Every OpenID Connect and JOSE library supports it, and so do the hardware security modules, TPMs, and key management services that do not yet support ML-DSA.
+- It verifies in about 9 µs, against about 32 µs for `Ed25519` and `ES256` and 67 µs for `ML-DSA-65`. A verifier checks a request signature on every request.
+- `Ed25519` would save about 645 bytes per request (5,137 B against 5,782 B in (#request-sizes)), which does not justify a third MTI algorithm. RSA key generation, at about 20 ms, happens once per disposable key.
+
+No eligible algorithm is excluded by this choice ((#eligible-algorithms)). `Ed25519`, `ES256`, `PS256`, `ML-DSA-44`, `ML-DSA-87`, and the rest remain available wherever a verifier accepts them. The MTI set is the minimum that guarantees a common algorithm, not a list of the algorithms a deployment uses.
+
+Times are from Node.js 24 with OpenSSL 3.5 on one machine. The ordering between algorithms carries over to other machines and libraries; the absolute times do not.
 
 ## Why the Verifier Issues the Cache Identifier {#why-the-verifier-issues-the-cache-identifier}
 
